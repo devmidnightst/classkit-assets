@@ -516,3 +516,6 @@ input:checked + .toggle-track::before {
     border-color: var(--fg);
 }
 .override-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+/* touch: give the Legal / Privacy links a usable tap height */
+@media (pointer: coarse) { .settings-about-links a { display: inline-flex; align-items: center; min-height: 28px; } }

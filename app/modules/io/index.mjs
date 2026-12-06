@@ -1644,7 +1644,7 @@ var EpoxyTransport = class {
         }
         headersObj[key] = value;
       }
-      let res = await (async (u, o) => { for (let i = 0; ; i++) { try { if (this.__nocDead) await this.__nocRevive(); return await this.client.fetch(u, o); } catch (e) { var m = String(e && (e.message || e)); var mux = /MuxTaskEnded|Multiplexor task ended|Http2.*Reset|Reset.*Http2/i.test(m); if (mux) this.__nocDead = true; if (i >= (mux ? 3 : 2) || (typeof ReadableStream === "function" && o.body instanceof ReadableStream) || !(mux || /SendRequest|BrokenPipe|broken pipe|ChannelClosed|IncompleteMessage|connection closed before|connection reset|ConnectionReset|GoAway|GOAWAY|REFUSED_STREAM|tls handshake eof/i.test(m))) throw e; if (mux) await this.__nocRevive(); else await new Promise((r) => setTimeout(r, 50 * (i + 1))); } } })(remote.href, {
+      let res = await (async (u, o) => { for (let i = 0; ; i++) { try { if (this.__nocDead) await this.__nocRevive(); return await this.client.fetch(u, o); } catch (e) { var m = String(e && (e.message || e)); var mux = /MuxTaskEnded|Multiplexor task ended|Http2.*Reset|Reset.*Http2/i.test(m); if (mux) this.__nocDead = true; if (i >= (mux ? 3 : 2) || (typeof ReadableStream === "function" && o.body instanceof ReadableStream) || !(mux || /SendRequest|BrokenPipe|broken pipe|ChannelClosed|IncompleteMessage|connection closed before|connection reset|ConnectionReset|GoAway|GOAWAY|REFUSED_STREAM|tls handshake eof/i.test(m)) || (!/^(GET|HEAD|OPTIONS|PUT|DELETE)$/i.test(String(o.method || "GET")) && !/\(Connect,/.test(m))) throw e; if (mux) await this.__nocRevive(); else await new Promise((r) => setTimeout(r, 50 * (i + 1))); } } })(remote.href, {
         method,
         body,
         headers: headersObj,

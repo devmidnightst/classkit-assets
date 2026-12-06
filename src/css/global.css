@@ -247,6 +247,14 @@ html.pillar-off #bgCanvas { display: none !important; }
 button, input, textarea, select { font-family: inherit; color: inherit; outline: none; }
 button { cursor: pointer; background: none; border: none; }
 
+/* one keyboard focus ring for every page. :focus-visible only matches keyboard focus, so mouse
+   clicks look the same as before; component rules that set their own outline still win. */
+:where(button, a[href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--accent, #a898e8); outline-offset: 2px; }
+
+/* utility pages (settings, account, legal...): no star streaks behind reading text and forms. The
+   canvas sets opacity inline with !important, so this hides it instead of fading it. */
+body.noc-quiet #bgCanvas { display: none !important; }
+
 .hidden { display: none !important; }
 
 .reduce-motion *,
@@ -364,12 +372,12 @@ cap-widget {
     --cap-widget-width: 100%;
     --cap-background: var(--bg-2);
     --cap-border-color: var(--line);
-    --cap-border-radius: 0;
+    --cap-border-radius: var(--r-sm, 6px);
     --cap-color: var(--fg-2);
     --cap-font: var(--font);
     --cap-checkbox-background: rgba(255, 255, 255, 0.04);
     --cap-checkbox-border: 1px solid var(--line-3);
-    --cap-checkbox-border-radius: 0;
+    --cap-checkbox-border-radius: var(--r-sm, 6px);
     --cap-spinner-color: var(--accent);
     --cap-spinner-background-color: var(--line-2);
     --cap-focus-ring: var(--accent-2);

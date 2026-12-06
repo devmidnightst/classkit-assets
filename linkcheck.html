@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><title>Nocturne - Link Checker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mwec7azt" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mvjxy2u9" as="style"><link rel="preload" href="/src/js/ph4529.js?v=a50ff1db41f2" as="script"><link rel="preload" href="/src/js/lr2815.js?v=d820b1042c41" as="script"><link rel="preload" href="/src/js/wz6714.js?v=d42d663d8a96" as="script"><link rel="preload" href="/src/js/be9460.js?v=0b1e27b160e7" as="script"><link rel="preload" href="/src/js/pu3927.js?v=20260929-2" as="script"><link rel="preload" href="/src/js/gd4170.js?v=679513e5c4c4" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-Xqx4EuYl.js"></script></head><body>
+<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><title>Nocturne - Link Checker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mx93gyjt" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mvjxy2u9" as="style"><link rel="preload" href="/src/js/ph4529.js?v=a6a160933ecd" as="script"><link rel="preload" href="/src/js/pq6152.js?v=f54b8a5b09b7" as="script"><link rel="preload" href="/src/js/lr2815.js?v=d820b1042c41" as="script"><link rel="preload" href="/src/js/wz6714.js?v=d42d663d8a96" as="script"><link rel="preload" href="/src/js/be9460.js?v=0b1e27b160e7" as="script"><link rel="preload" href="/src/js/gd4170.js?v=679513e5c4c4" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-BCFxdsFT.js"></script></head><body>
 
 <canvas id="bgCanvas" class="visible"></canvas>
 
 <div class="page-header">
     <div>
-        <span class="brand-title">Nocturne</span>
+        <span class="brand-title"><span class="noc-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0a14"/><circle cx="16" cy="16" r="9" fill="#c9c1ff"/><circle cx="21" cy="14" r="8" fill="#0b0a14"/></svg>nocturne</span></span>
         <span class="brand-sub">Link Checker</span>
     </div>
     <a href="/" class="back">
@@ -22,7 +22,7 @@
 
     <section class="panel">
         <div class="filter-bar">
-            <div class="panel-title" style="margin: 0">Link Checker</div>
+            <div class="panel-title" style="margin: 0">Check against</div>
             <div class="filter-dd">
                 <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-haspopup="true">
                     <span id="filterLabel">All filters</span>
@@ -39,10 +39,10 @@
             </div>
         </div>
 
-        <p class="panel-sub">Enter a URL or hostname - the full string is checked as-is.</p>
+        <label class="panel-sub panel-label" for="domainIn">URL or hostname (checked as typed)</label>
 
         <div class="check-row">
-            <input type="text" class="check-input" id="domainIn" placeholder="example.com or https://example.com/path" autocomplete="off" spellcheck="false">
+            <input type="text" class="check-input" id="domainIn" placeholder="example.com/path" autocomplete="off" spellcheck="false">
             <button class="btn" id="checkBtn">Check</button>
         </div>
 
@@ -56,4 +56,4 @@
 
 </main>
 
-<nav id="dock"></nav><script src="/assets/index-wOT71YsY.js"></script></body></html>
+<nav id="dock"></nav><script src="/assets/index-lj9nY41C.js"></script></body></html>

@@ -125,6 +125,7 @@ body { height: 100%; width: 100%; overflow: hidden; font-family: var(--font); }
 .cai-iconbtn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: none; border-radius: var(--r-sm, 6px); color: var(--fg-3); cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease); }
 .cai-iconbtn:hover { background: rgba(255, 255, 255, 0.07); color: var(--fg); }
 .cai-iconbtn:active { transform: scale(0.92); }
+.cai-iconbtn[hidden] { display: none; }
 .cai-del:hover { background: rgba(208, 130, 130, 0.14); color: #e89090; }
 
 .cai-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -207,15 +208,30 @@ body { height: 100%; width: 100%; overflow: hidden; font-family: var(--font); }
 .setup-notice { margin: auto; }
 #dock { z-index: 60; }
 
+.cai-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.cai-drawer, .cai-drawer-close { display: none; }
+.cai-drawer:focus-visible, .cai-drawer-close:focus-visible, .cai-attach:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 @media (max-width: 760px) {
-    .cai-side { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; transform: translateX(-100%); transition: transform 0.3s var(--ease); box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5); }
+    .cai-iconbtn.cai-drawer { display: inline-flex; width: auto; gap: 6px; padding: 0 10px 0 8px; font-size: 12px; flex-shrink: 0; }
+    .cai-iconbtn.cai-drawer-close { display: flex; width: 32px; height: 32px; }
+    .cai-side-top { gap: 6px; }
+    .cai-side-top .cai-brand { flex: 1; min-width: 0; }
+    .cai-top { padding: 10px 14px; }
+    .cai-empty-title { min-height: 0; }
+    .empty-state.cai-empty { gap: 14px; padding-bottom: 12px; }
+    .cai-cards { gap: 8px; }
+    .quick-chip.cai-card { padding: 9px 12px; }
+    .quick-chip.cai-card .cai-card-s { display: none; }
+    .cai-side { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; background: #0a090d; transform: translateX(-100%); transition: transform 0.3s var(--ease); box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5); }
     .cai-side.open { transform: none; }
     .cai-cards { grid-template-columns: 1fr; max-width: 360px; }
     .cai-empty-title { font-size: 22px; }
 }
 
-.cai-modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .18s var(--ease,ease)}
-.cai-modal-overlay:not([hidden]){opacity:1}
+.cai-modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .18s var(--ease,ease),visibility 0s linear .18s}
+.cai-modal-overlay[hidden]{visibility:hidden;pointer-events:none}
+.cai-modal-overlay:not([hidden]){opacity:1;transition:opacity .18s var(--ease,ease),visibility 0s}
 .cai-modal{background:var(--bg-2,#18181c);border:1px solid rgba(255,255,255,.1);border-radius:var(--r,10px);padding:28px 24px 22px;max-width:360px;width:calc(100% - 32px);text-align:center;transform:translateY(10px) scale(.97);transition:transform .2s var(--ease,ease)}
 .cai-modal-overlay:not([hidden]) .cai-modal{transform:none}
 .cai-modal-icon{color:#d4a022;margin-bottom:12px}

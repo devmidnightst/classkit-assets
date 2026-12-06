@@ -1,96 +1,74 @@
-<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><meta name="robots" content="noindex"><title>Nocturne - Music</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mwec7azt" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/music.css?v=mwkbeyj8" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mvjxy2u9" as="style"><link rel="preload" href="/src/js/ph4529.js?v=a50ff1db41f2" as="script"><link rel="preload" href="/src/js/lr2815.js?v=d820b1042c41" as="script"><link rel="preload" href="/src/js/wz6714.js?v=d42d663d8a96" as="script"><link rel="preload" href="/src/js/dm5108.js?v=a4508358e92f" as="script"><link rel="preload" href="/src/js/pu3927.js?v=20260929-2" as="script"><link rel="preload" href="/src/js/gd4170.js?v=679513e5c4c4" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-zStT0l4h.js"></script></head><body>
+<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><meta name="robots" content="noindex"><title>Nocturne - Music</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mx93gyjt" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/music.css?v=mx98upex" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mvjxy2u9" as="style"><link rel="preload" href="/src/js/ph4529.js?v=a6a160933ecd" as="script"><link rel="preload" href="/src/js/pq6152.js?v=f54b8a5b09b7" as="script"><link rel="preload" href="/src/js/lr2815.js?v=d820b1042c41" as="script"><link rel="preload" href="/src/js/wz6714.js?v=d42d663d8a96" as="script"><link rel="preload" href="/src/js/dm5108.js?v=40f276b5e2fb" as="script"><link rel="preload" href="/src/js/gd4170.js?v=679513e5c4c4" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-17Rd6QJb.js"></script></head><body class="mx-page" data-glide-skip><canvas id="bgCanvas" class="visible"></canvas>
 
-<canvas id="bgCanvas" class="visible"></canvas>
-
-<div class="mu">
-    <header class="mu-top">
-        <div class="mu-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            Music
+<div class="mx" id="mx">
+    <header class="mx-top">
+        <div class="mx-top-in">
+            <div class="mx-logo"><span class="noc-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0a14"/><circle cx="16" cy="16" r="9" fill="#c9c1ff"/><circle cx="21" cy="14" r="8" fill="#0b0a14"/></svg>Music</span></div>
+            <nav class="mx-nav" id="mxNav" aria-label="Music sections">
+                <span class="mx-glide" aria-hidden="true"></span>
+                <button class="mx-nav-btn on" data-go="home">Home</button>
+                <button class="mx-nav-btn" data-go="browse">Browse</button>
+                <button class="mx-nav-btn" data-go="library">Library</button>
+            </nav>
+            <form class="mx-search" id="mxSearchForm" autocomplete="off" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="mxQ" type="search" placeholder="Search" aria-label="Search" spellcheck="false">
+                <kbd aria-hidden="true">/</kbd>
+            </form>
+            <button class="mx-ibtn mx-keysbtn" id="mxKeysBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"/></svg></button>
+            <a class="mx-acct" id="mxAcct" href="/account.html" title="Account" aria-label="Account"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
         </div>
-        <div class="mu-src" id="muSource" role="tablist" aria-label="Source">
-            <button class="mu-src-btn on" data-src="x8" title="Full songs — Tidal catalog, YouTube Music audio">x8</button>
-            <button class="mu-src-btn" data-src="ytmusic" title="YouTube Music — full-length songs">YT Music</button>
-            <button class="mu-src-btn" data-src="deezer" title="Mainstream catalog — 30-second previews">Deezer</button>
-            <button class="mu-src-btn" data-src="audius" title="Full-length tracks (indie / electronic)">Audius</button>
-        </div>
-        <form class="mu-search" id="muSearchForm" autocomplete="off">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="muSearch" type="search" placeholder="Search songs and artists" aria-label="Search songs and artists" spellcheck="false">
-        </form>
-        <div id="muAuth" class="mu-auth"></div>
+        <div class="mx-top-slot" id="mxTopSlot"></div>
     </header>
-
-    <nav class="mu-tabs" id="muTabs">
-        <button class="mu-tab active" data-view="foryou">For You</button>
-        <button class="mu-tab" data-view="trending">Trending</button>
-        <button class="mu-tab" data-view="favorites">Liked</button>
-        <button class="mu-tab" data-view="history">History</button>
-    </nav>
-
-    <div class="mu-genres" id="muGenres"></div>
-
-    <main class="mu-main" id="muMain">
-        <section class="mu-hero">
-            <div class="mu-hero-art" id="muHeroArt"></div>
-            <div class="mu-hero-text">
-                <div class="mu-hero-kind" id="muKind">Made for you</div>
-                <h2 id="muHeading" class="mu-heading">For You</h2>
-                <p id="muSub" class="mu-sub"></p>
-                <p id="muCount" class="mu-count"></p>
-            </div>
-        </section>
-        <div class="mu-actions" id="muActions" hidden>
-            <button id="muHeroPlay" class="mu-bigplay" aria-label="Play"></button>
-            <button id="muHeroShuffle" class="mu-iconbtn mu-small" aria-label="Shuffle" title="Shuffle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-            <button id="muClearHist" class="mu-textbtn" hidden>Clear history</button>
-        </div>
-        <div class="mu-thead" id="muThead" hidden>
-            <span class="mu-th-idx">#</span>
-            <span class="mu-th-title">Title</span>
-            <span class="mu-th-album">Album</span>
-            <span></span>
-            <span class="mu-th-dur" aria-label="Duration"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        </div>
-        <div id="muList" class="mu-list"></div>
-        <div id="muState" class="mu-state"></div>
-    </main>
+    <div class="mx-scroll" id="mxScroll"><div class="mx-view" id="mxView"></div></div>
 </div>
 
-<div class="mu-player" id="muPlayer" aria-hidden="true">
-    <div class="mu-np">
-        <div class="mu-np-art"><img id="muNpArt" alt=""></div>
-        <div class="mu-np-meta">
-            <div id="muNpTitle" class="mu-np-title">Nothing playing</div>
-            <div id="muNpArtist" class="mu-np-artist">Pick a track to start</div>
-        </div>
-        <button id="muNpLike" class="mu-iconbtn mu-like" aria-label="Like">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
-        </button>
+<div class="mx-scrim" id="mxScrim"></div>
+<aside class="mx-queue" id="mxQueue" aria-label="Queue" aria-hidden="true">
+    <div class="mx-q-head">
+        <h3>Queue <span id="mxQCount"></span></h3>
+        <button class="mx-q-clear" id="mxQClear">Clear</button>
+        <button class="mx-ibtn" id="mxQClose" aria-label="Close queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-
-    <div class="mu-controls">
-        <div class="mu-buttons">
-            <button id="muShuffle" class="mu-iconbtn mu-small" aria-label="Shuffle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-            <button id="muPrev" class="mu-iconbtn" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5v14h2V5H6zm3.5 7 8.5 6V6l-8.5 6z"/></svg></button>
-            <button id="muPlay" class="mu-play" aria-label="Play"></button>
-            <button id="muNext" class="mu-iconbtn" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5v14h2V5h-2zM6 18l8.5-6L6 6v12z"/></svg></button>
-            <button id="muRepeat" class="mu-iconbtn mu-small" aria-label="Repeat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
-        </div>
-        <div class="mu-seek">
-            <span id="muCur" class="mu-time">0:00</span>
-            <div class="mu-bar" id="muBar"><div class="mu-bar-buf" id="muBarBuf"></div><div class="mu-bar-fill" id="muBarFill"></div></div>
-            <span id="muDur" class="mu-time">0:00</span>
-        </div>
+    <div class="mx-q-tools" id="mxQTools" role="group" aria-label="Player controls">
+        <button type="button" class="mx-textbtn" data-proxy="mxPrev">Previous</button>
+        <button type="button" class="mx-textbtn" data-proxy="mxShuffle" aria-pressed="false">Shuffle</button>
+        <button type="button" class="mx-textbtn" data-proxy="mxRepeat" aria-pressed="false">Repeat</button>
+        <button type="button" class="mx-textbtn" data-proxy="mxDl">Download</button>
     </div>
+    <div class="mx-q-body" id="mxQBody"></div>
+</aside>
 
-    <div class="mu-extra">
-        <button id="muDl" class="mu-iconbtn mu-small mu-dl" aria-label="Download this song" title="Download"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="noc-spokes" role="status" aria-label="Downloading"></span></button>
-        <button id="muMute" class="mu-iconbtn mu-small" aria-label="Mute"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></button>
-        <input id="muVol" class="mu-vol" type="range" min="0" max="100" value="100" aria-label="Volume">
+<footer class="mx-player" id="mxPlayer" aria-label="Player">
+    <div class="mx-seek" id="mxSeek" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div class="mx-seek-track"><div class="mx-seek-buf" id="mxBuf"></div><div class="mx-seek-fill" id="mxFill"></div></div>
     </div>
-</div>
+    <div class="mx-np" id="mxNp">
+        <div class="mx-np-art"><img id="mxNpArt" alt=""></div>
+        <div class="mx-np-text">
+            <div class="mx-np-title" id="mxNpTitle">Nothing playing</div>
+            <div class="mx-np-artist" id="mxNpArtist"></div>
+        </div>
+        <button class="mx-ibtn mx-like" id="mxLike" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></button>
+    </div>
+    <div class="mx-ctrls">
+        <button class="mx-ibtn" id="mxShuffle" aria-label="Shuffle" title="Shuffle (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button class="mx-ibtn" id="mxPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12 18 6v12z"/></svg></button>
+        <button class="mx-play" id="mxPlay" aria-label="Play"></button>
+        <button class="mx-ibtn" id="mxNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM6 18l8.5-6L6 6z"/></svg></button>
+        <button class="mx-ibtn" id="mxRepeat" aria-label="Repeat" title="Repeat (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </div>
+    <div class="mx-right">
+        <span class="mx-time"><span id="mxCur">0:00</span> / <span id="mxDur">0:00</span></span>
+        <button class="mx-ibtn" id="mxDl" aria-label="Download" title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="noc-spokes" role="status" aria-label="Downloading"></span></button>
+        <button class="mx-ibtn" id="mxQBtn" aria-label="Queue" title="Queue (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5H3M11 12H3M11 19H3M21 16V5"/><circle cx="18" cy="16" r="3"/></svg></button>
+        <button class="mx-ibtn" id="mxMute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></button>
+        <input class="mx-vol" id="mxVol" type="range" min="0" max="100" value="100" aria-label="Volume">
+    </div>
+</footer>
 
-<audio id="muAudio" preload="metadata"></audio>
+<div class="mx-dialog" id="mxDialog" hidden></div>
+<div class="mx-toast" id="mxToast" role="status" aria-live="polite"></div>
+<audio id="mxAudio" preload="metadata"></audio>
 
-<nav id="dock"></nav><script src="/assets/index-r2XiITWK.js"></script></body></html>
+<nav id="dock"></nav><script src="/assets/index-cxdsghx1.js"></script></body></html>

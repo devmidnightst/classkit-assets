@@ -76,7 +76,7 @@
             || pathname.startsWith("/mcp") || pathname.startsWith("/x8movies")
             || pathname.startsWith("/x8music") || pathname.startsWith("/.well-known/")
             || pathname.startsWith("/search/")) return true;
-        if (pathname === "/robots.txt" || pathname === "/llms.txt" || pathname === "/security.txt") return true;
+        if (pathname === "/robots.txt" || pathname === "/ads.txt" || pathname === "/llms.txt" || pathname === "/security.txt") return true;
         if (/^\/s\/[^/]+\/\d+$/.test(pathname)) return true;
         var slug = pathname.replace(/^\/+/, "").replace(/\/+$/, "").toLowerCase();
         return Object.prototype.hasOwnProperty.call(APP, slug);

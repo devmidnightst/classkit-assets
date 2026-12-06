@@ -1,7 +1,7 @@
 {
  "v": "d091d6c9668f96ee",
  "engine": 899,
- "built": "2026-11-25T01:35:38.218Z",
+ "built": "2026-12-04T13:06:54.460Z",
  "bytes": 5413981,
  "lists": [
   "easylist/easylist.txt",
@@ -21,6 +21,6 @@
  ],
  "network": 120321,
  "cosmetic": 36883,
- "parseMs": 2334,
+ "parseMs": 3085,
  "scriptlets": true
 }

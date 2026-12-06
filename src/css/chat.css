@@ -769,3 +769,9 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans
 .ctx-menu { border-radius: 14px; }
 .ctx-item { border-radius: 9px; }
 .gate-card { border-radius: 20px; }
+.me-avatar-ph { background: rgba(255, 255, 255, 0.08); color: var(--fg-3); }
+.me-avatar svg { display: block; }
+
+/* Signed-out gate: the chat chrome behind the card is switched off. */
+body.gated .chat-rooms, body.gated .hdr-online, body.gated #notifBtn, body.gated .me-btn, body.gated #gemBal, body.gated .convo-bar, body.gated .chat-composer, body.gated #menuBtn { visibility: hidden; }
+.chat-gate .gate-btn:focus-visible, .chat-gate .gate-reload:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

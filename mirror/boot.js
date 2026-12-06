@@ -336,7 +336,8 @@
 
     function selectBase(controller, fetchImpl) {
         var list = controller.orderedBases();
-        var index = 0;
+        var hadCache = false;
+        try { hadCache = !!root.sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
         function ping(base) {
             var ctrl = new root.AbortController();
             var timer = root.setTimeout(function () { ctrl.abort(); }, 2500);
@@ -351,20 +352,38 @@
                 })
                 .then(function (body) {
                     if (!body || body.ok !== true || body.role !== "origin") throw new Error("not-origin");
-                    controller.noteSuccess(base);
                 });
         }
-        function next() {
-            if (index >= list.length) {
-                if (list[0]) controller.noteSuccess(list[0]);
-                return Promise.resolve();
-            }
-            var base = list[index++];
-            return ping(base).catch(function () {
-                controller.noteFailure(base);
-                return next();
-            });
+        // Probe every api origin at once and keep the first one that answers as the
+        // real app. A filter can block a domain by hanging, refusing or serving a
+        // block page; none of those pass the json check, so the next fastest wins.
+        // The cached pick gets a short head start so a return visit stays put.
+        if (!list.length) return Promise.resolve();
+        if (list.length === 1) {
+            return ping(list[0]).then(function () { controller.noteSuccess(list[0]); }, function () { controller.noteSuccess(list[0]); });
         }
-        return next();
+        return new Promise(function (resolve) {
+            var done = false;
+            var left = list.length;
+            function win() { if (!done) { done = true; resolve(); } }
+            function lose(base) {
+                if (!done) controller.noteFailure(base);
+                left--;
+                if (left === 0 && !done) { done = true; controller.noteSuccess(list[0]); resolve(); }
+            }
+            function start(base) {
+                ping(base).then(function () {
+                    if (done) return;
+                    controller.noteSuccess(base);
+                    win();
+                }, function () { lose(base); });
+            }
+            start(list[0]);
+            var rest = list.slice(1);
+            root.setTimeout(function () {
+                if (done) return;
+                for (var i = 0; i < rest.length; i++) start(rest[i]);
+            }, hadCache ? 300 : 0);
+        });
     }
 })(typeof globalThis !== "undefined" ? globalThis : this);

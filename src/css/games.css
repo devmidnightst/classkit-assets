@@ -71,10 +71,11 @@
     border: 1px solid var(--line-2);
     transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
 }
+.search-wrap { min-height: 32px; box-sizing: border-box; }
 .search-wrap:hover { border-color: var(--line-3); }
 .search-wrap:focus-within { border-color: rgba(255, 255, 255, 0.34); background: #0f0e14; }
 .search-wrap svg { flex-shrink: 0; color: var(--fg-3); }
-.search-field { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--fg); font-size: 13px; }
+.search-field { flex: 1; min-width: 0; align-self: stretch; min-height: 30px; background: transparent; border: 0; color: var(--fg); font-size: 13px; }
 .search-field::placeholder { color: var(--fg-3); }
 
 .g-icon {
@@ -125,7 +126,10 @@ main { padding: 0 24px 64px; animation: fadeIn 0.25s var(--ease); }
     font-weight: 600;
     letter-spacing: -0.005em;
 }
-.section-title.clickable { cursor: pointer; }
+.section-title.clickable { cursor: pointer; background: none; border: 0; padding: 4px 0; min-height: 32px; font-family: inherit; text-align: left; }
+.section-title.clickable:focus-visible, .g-retry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm, 6px); }
+.g-retry { margin-top: 12px; padding: 7px 16px; min-height: 32px; background: var(--surface); color: var(--fg); border: 1px solid var(--line-2); border-radius: var(--r-sm, 6px); font: inherit; font-size: 13px; cursor: pointer; }
+.g-retry:hover { border-color: var(--line-3); }
 .section-title.clickable:hover { color: var(--fg-2); }
 .collapse-arrow { color: var(--fg-3); transition: transform 0.2s var(--ease); }
 
@@ -1076,3 +1080,25 @@ html.perf-lite .gc-tile:hover .card-thumb { transform: none !important; }
 .g-scroll { display: flex; flex-direction: column; }
 .g-scroll > * { flex-shrink: 0; }
 .g-scroll > main { flex: 1 0 auto; }
+
+@media (max-width: 768px) {
+    .search-wrap { height: 36px; }
+}
+@media (max-width: 720px) {
+    /* tools row takes the full line so the search box can't push past the screen edge */
+    .g-tools { flex: 1 1 100%; min-width: 0; }
+    .search-wrap { min-width: 0; }
+}
+
+/* Extra libraries credit: an inline, dismissible banner above the grid. It used
+   to float bottom-right and cover game tiles. */
+#cherriCreditToast {
+    position: static;
+    max-width: none;
+    margin: 8px 24px 4px;
+    box-shadow: none;
+    animation: none;
+}
+#cherriCreditToast.visible { animation: fadeIn 0.3s var(--ease); }
+#cherriCreditToast.dismissing { opacity: 0; transition: opacity 0.25s var(--ease); animation: none; }
+@media (max-width: 600px) { #cherriCreditToast { margin: 8px 16px 4px; } }

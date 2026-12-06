@@ -16,7 +16,7 @@ We do not collect, log, store, or sell:
 **Exceptions, stated plainly:** certain non-browsing actions **do** record your IP address and a device fingerprint:
 
 - **Account activity** — when you sign up, log in, or use the platform during an active session, your IP address, browser fingerprint, and user agent are recorded in a user activity log. This is used for abuse prevention, ban enforcement, and identifying users who create multiple accounts to evade bans.
-- **AI assistant use** (both the in-app chat and the public `/api/ai`) and **opening or closing a VM desktop** — these record your IP address and a device fingerprint in an internal operations log.
+- **AI assistant use** (both the in-app chat and the public `/api/ai`) — this records your IP address and a device fingerprint in an internal operations log.
 
 This is separate from your browsing. See [Operational Logging](#operational-logging) below for exactly what is recorded and why.
 
@@ -30,17 +30,12 @@ Nocturne uses **Google Analytics** on its own pages (home, apps, settings, and s
 
 ## Advertising
 
-Nocturne is free, and advertising is what pays for it. We work with a third-party advertising network, **EffectiveCPMNetwork**, which serves what is commonly called a "pop-under" ad: after you click anywhere on a Nocturne page, a new browser tab opens in the background with an advertiser's page in it.
+Nocturne is free, and advertising pays for it. Nocturne pages load a pop-under script from a third-party ad network (abscloud.org). After you click on a Nocturne page, it may open an advertiser's page in a background tab, at most once a minute.
 
-A few things worth being straightforward about:
-
-- **Ads cannot be switched off.** Under Settings → Performance you can choose how often they are allowed to appear — anywhere from once every minute to once every 10 minutes — but there is no option to disable them entirely. The default is once every 2 minutes.
-- **An ad is a real visit to someone else's site.** When a pop-under opens, your browser connects directly to the advertising network and to whatever page it sends you to. Those parties can see your IP address, user agent, screen size, referring page, and anything else a website normally sees about a visitor, and they may set their own cookies or use their own trackers. This happens between your browser and them — it does not pass through our servers, and we neither receive nor store any of it.
-- **Our no-logging policy does not extend to them.** The commitments elsewhere in this policy describe what *Nocturne* does. Once an ad opens, you are on a third party's site and their privacy policy governs, not ours. We do not control, endorse, or vet the advertisers shown.
-- **The AI page is excluded**, so no pop-unders open while you are using the AI assistant.
-- A standard content or ad blocker will stop pop-unders, as will your browser's built-in pop-up blocker.
-
-The only thing stored locally for this is your chosen frequency and a timestamp of the last ad shown, so the cooldown can be enforced (see Stored In Your Browser).
+- Loading that script connects your browser directly to the ad network, which can see your IP address and browser details and may set its own cookies. Its own privacy policy applies to that.
+- Nocturne does not share your account, your browsing through the proxy, or your chats with the ad network.
+- The games page, the AI page and the code editor never load ads, and supporters do not see them.
+- A local `noc-pu-last` key in this site's storage remembers when the last ad was shown, so the one minute gap holds across tabs.
 
 ## Optional Accounts
 
@@ -60,7 +55,7 @@ To make a request, email [hello@midtsy.xyz](mailto:hello@midtsy.xyz) with any de
 
 ## Stored In Your Browser
 
-Most of what Nocturne remembers lives in **your browser** (localStorage) and is never sent to us: your search engine, tab cloak, theme and performance settings, your chosen ad frequency together with the time the last ad was shown (used only to enforce the cooldown between ads), and whatever you're currently working on in the Code page's editor. Your AI chats are kept here too; when you are signed in they also sync to your account (see AI Features). All of it is cleared when you clear this site's storage.
+Most of what Nocturne remembers lives in **your browser** (localStorage) and is never sent to us: your search engine, tab cloak, theme and performance settings, and whatever you're currently working on in the Code page's editor. Your AI chats are kept here too; when you are signed in they also sync to your account (see AI Features). All of it is cleared when you clear this site's storage.
 
 ## Code Projects & Sharing
 
@@ -80,7 +75,6 @@ To keep the AI free and fair for everyone, we also record an aggregate count of 
 
 - **When you sign up, log in, or visit the platform**: your username, IP address, browser fingerprint, and user agent string. This is stored in a persistent database and used to enforce bans, identify ban-evading accounts, and link accounts that share an IP or device.
 - **When you use the AI assistant** (in-app chat and the public `/api/ai`): your username if signed in, your IP address, a device fingerprint, the model, response time, and token count — but **not** the text of your prompts or the replies.
-- **When you open or close a VM desktop**: your username, IP address, and a device fingerprint.
 
 **The device fingerprint** is a short code your browser computes from coarse signals — screen size, timezone, language, GPU/canvas rendering, and similar — and stores in a first-party cookie (`noct_fp`). It is a *fuzzy* identifier used to spot one person cycling accounts to evade limits or bans; it is **not** a hardware serial, it can be shared by similar devices, and it resets if you clear this site's storage. Clearing your browser storage removes it; a tracker/fingerprint blocker will prevent it from being computed at all.
 
@@ -93,13 +87,11 @@ Nocturne uses the following third-party services, which may have their own priva
 - Google Fonts — loaded for typography (the Inter font).
 - jsDelivr CDN — loaded for scripts and assets.
 - Google Analytics — basic, anonymous usage statistics on our own pages.
-- EffectiveCPMNetwork — the advertising network that supplies the pop-under ads described under Advertising. It receives your IP address and browser details directly when an ad opens, and operates under its own privacy policy.
-- TMDB — used to display movie and show information on the Movies page.
 - Search suggestions — as you type in the search bar, your query is sent through our server to a search engine to fetch suggestions. It is not stored.
 
 ## Cookies
 
-Nocturne does not use cookies for cross-site tracking or advertising. A single session cookie is set only if you sign in to an account, and a short-lived verification cookie may be set by the automated browser check that runs before the site loads. A first-party device-fingerprint cookie (`noct_fp`) is set for the abuse-prevention log described under [Operational Logging](#operational-logging); it stays on this site and is never sent to a third party. Any cookies set during a browsing session belong to the destination site and are handled within the session context. Separately, the advertising network and the advertisers it sends you to may set their own cookies in the tab a pop-under opens; those are theirs, not ours, and we cannot read them (see Advertising).
+Nocturne does not use cookies for cross-site tracking or advertising. A single session cookie is set only if you sign in to an account, and a short-lived verification cookie may be set by the automated browser check that runs before the site loads. A first-party device-fingerprint cookie (`noct_fp`) is set for the abuse-prevention log described under [Operational Logging](#operational-logging); it stays on this site and is never sent to a third party. Any cookies set during a browsing session belong to the destination site and are handled within the session context.
 
 ## Changes To This Policy
 
@@ -109,4 +101,4 @@ We may update this privacy policy occasionally. Changes will be reflected by upd
 
 Questions about this policy can be directed to us via email at [hello@midtsy.xyz](mailto:hello@midtsy.xyz).
 
-Last updated: 2026-09-19
+Last updated: 2026-11-27

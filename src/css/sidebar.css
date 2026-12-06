@@ -388,6 +388,9 @@ body.browsing #nocTopZone { height: 6px; }
         border: 1px solid var(--line-2);
     }
     .sb-fab svg { width: 18px; height: 18px; stroke-width: 1.5; }
+    /* first screen: a visible cue for where the apps live (the toolbar takes over once a page is open) */
+    body:not(.browsing) .sb-fab { width: auto; gap: 7px; padding: 0 12px 0 10px; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1; }
+    body:not(.browsing) .sb-fab::after { content: "Apps"; }
     .sb-scrim {
         position: fixed;
         inset: 0;

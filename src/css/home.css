@@ -228,7 +228,7 @@ body.noc-overlay-open .home-foot { display: none; }
 .home-foot a:hover { color: var(--fg); background: rgba(255, 255, 255, 0.05); }
 .home-foot a:focus-visible { outline: 2px solid rgba(168, 152, 232, 0.6); outline-offset: -2px; }
 .home-foot .discord-chip-icon { width: 13px; height: 13px; }
-.ver { padding: 6px 0 6px 8px; color: var(--fg-3); opacity: 0.7; font-variant-numeric: tabular-nums; user-select: none; }
+.ver { margin-left: 8px; padding: 6px 0 6px 10px; border-left: 1px solid var(--line-2); color: var(--fg-3); opacity: 0.45; font-size: 10px; font-variant-numeric: tabular-nums; user-select: none; }
 
 @media (max-width: 720px) {
     .home-foot { left: 16px; right: 16px; }

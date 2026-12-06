@@ -25,6 +25,10 @@ body { display: flex; flex-direction: column; }
     .ct-file { display: none; }
 }
 
+.ct-more { display: contents; }
+.ct-icon.ct-morebtn { display: none; }
+.ct-icon:focus-visible, .ct-run:focus-visible, .ct-ai:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .ct-brand {
     display: flex;
     align-items: center;
@@ -172,9 +176,8 @@ body { display: flex; flex-direction: column; }
     justify-content: center;
     gap: 10px;
     color: var(--fg-3);
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: lowercase;
+    font-size: 12px;
+    letter-spacing: 0;
     z-index: 1;
     pointer-events: none;
     transition: opacity 0.3s ease;
@@ -1058,3 +1061,21 @@ body.ai-docked.ai-open #btnBackToCode { display: inline-flex; }
 .proj-pass { margin-top: 9px; }
 .proj-foot-split { justify-content: space-between; align-items: center; gap: 10px; }
 .ap-skip { text-align: center; margin-top: 12px; }
+
+@media (max-width: 640px) {
+    #codeTopbar { flex-wrap: wrap; height: auto; min-height: 46px; padding: 6px 12px; gap: 6px 8px; overflow: visible; }
+    .ct-spacer { display: block; }
+    .ct-icon { width: 32px; height: 32px; }
+    .ct-icon.ct-morebtn { display: flex; }
+    .ct-run, .ct-ai { min-height: 32px; }
+    .ct-more { display: none; order: 9; flex: 0 0 100%; flex-wrap: wrap; gap: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+    .ct-more.open { display: flex; }
+}
+@media (max-width: 420px) {
+    .ct-brand { display: none; }
+    .ct-lang { max-width: 104px; }
+}
+
+@media (max-width: 480px) {
+    #codeStatusBar #stLines + .sep, #codeStatusBar #stChars { display: none; }
+}

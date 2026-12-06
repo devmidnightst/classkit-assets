@@ -676,8 +676,8 @@ body.sp-page {
     gap: 16px;
 }
 .st-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; }
-.st-crumb-root { color: var(--fg-3); }
-.st-crumb-sep { color: var(--dim); }
+/* the page heading already says Settings: the top bar only names the section you are in */
+.st-crumb-root, .st-crumb-sep { display: none; }
 .st-crumb-cur {
     color: var(--fg);
     font-weight: 500;
@@ -726,6 +726,8 @@ body.sp-page {
     transition: opacity 0.15s var(--ease);
 }
 .st-search:focus-within .st-kbd { opacity: 0; }
+/* keyboard hint only where there is a keyboard */
+@media (max-width: 760px), (pointer: coarse) { .st-kbd { display: none; } }
 .st-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
 .st-progress i {
     display: block;
@@ -842,6 +844,11 @@ body.sp-page {
 .sp-page .toggle input:focus-visible + .track { outline: 1px solid var(--accent); outline-offset: 2px; }
 .sp-page .swatch { width: 20px; height: 20px; border: 0; outline: 1px solid transparent; outline-offset: 2px; transition: outline-color 0.15s var(--ease), transform 0.15s var(--ease); }
 .sp-page .swatch:hover { transform: none; outline-color: var(--line-3); }
+/* keep the dot small, give the tap target about 30px */
+.sp-page .swatch-row { gap: 10px; }
+.sp-page .swatch { position: relative; }
+.sp-page .swatch::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+.sp-page .swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sp-page .swatch.selected { outline-color: var(--fg); box-shadow: none; }
 .sp-page .color-picker { width: 20px; height: 20px; margin-left: 6px; }
 .sp-page .btn:hover { transform: none; }
@@ -930,3 +937,10 @@ body.sp-page {
     .st-row-control .noc-select-trigger { width: 100%; }
     .st-foot { flex-direction: column; align-items: flex-start; }
 }
+
+/* Text field inside a settings row (custom proxy server). */
+.st-row-control input.select { min-width: 260px; }
+@media (max-width: 720px) { .st-row-control input.select { min-width: 0; width: 100%; } }
+
+/* touch: give the Legal / Privacy links a usable tap height */
+@media (pointer: coarse) { .sp-legal a { display: inline-flex; align-items: center; min-height: 28px; } }

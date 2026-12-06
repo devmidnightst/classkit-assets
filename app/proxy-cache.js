@@ -100,13 +100,16 @@
         if (res.status !== 200 || res.type === "opaque" || res.type === "error") return 0;
         var h = res.headers;
         var cc = (h.get("cache-control") || "").toLowerCase();
-        if (/no-store/.test(cc)) return 0;
-        if ((h.get("vary") || "").indexOf("*") !== -1) return 0;
+        if (/no-store|private/.test(cc)) return 0;
+        // The key is only the url, so a response that varies on anything but
+        // encoding (cookies, language, user agent...) could hand one
+        // representation to a request that wanted another (bugs.md L4).
+        var vary = (h.get("vary") || "").toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+        for (var vi = 0; vi < vary.length; vi++) if (vary[vi] !== "accept-encoding" && vary[vi] !== "origin") return 0;
         var validator = !!(h.get("etag") || h.get("last-modified"));
         if (rw) {
             if (/no-cache/.test(cc)) return validator ? -1 : 0;
-        } else if (/no-cache|private/.test(cc)) return 0;
-        if ((h.get("vary") || "").indexOf("*") !== -1) return 0;
+        } else if (/no-cache/.test(cc)) return 0;
         var ttl = 0;
         var m = /(?:^|[\s,])max-age\s*=\s*(\d+)/.exec(cc);
         if (m) ttl = Number(m[1]);
