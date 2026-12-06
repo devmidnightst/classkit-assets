@@ -310,7 +310,11 @@
         }
         var bases = controller.orderedBases();
         var body = init && init.body;
-        var retryable = typeof input === "string" && (body == null || typeof body === "string" || (root.URLSearchParams && body instanceof root.URLSearchParams));
+        // Only reads move to the next origin after a network error. A write may
+        // already have reached the server before the connection dropped, and a
+        // replay on another origin would send it twice (a chat message, a buy).
+        var method = String((init && init.method) || "GET").toUpperCase();
+        var retryable = typeof input === "string" && (method === "GET" || method === "HEAD");
         function attempt(index) {
             var rewritten = controller.rewrite(raw);
             var target = new root.URL(rewritten.url);
@@ -343,15 +347,17 @@
             var timer = root.setTimeout(function () { ctrl.abort(); }, 2500);
             return fetchImpl(base + "/api/transport", { credentials: "omit", cache: "no-store", signal: ctrl.signal })
                 .then(function (response) {
-                    root.clearTimeout(timer);
                     if (!response.ok) throw new Error("status " + response.status);
+                    // The timer stays armed through the body read: a filter that
+                    // sends headers and then stalls must still lose the probe.
                     return response.json();
+                })
+                .then(function (body) {
+                    root.clearTimeout(timer);
+                    if (!body || body.ok !== true || body.role !== "origin") throw new Error("not-origin");
                 }, function (error) {
                     root.clearTimeout(timer);
                     throw error;
-                })
-                .then(function (body) {
-                    if (!body || body.ok !== true || body.role !== "origin") throw new Error("not-origin");
                 });
         }
         // Probe every api origin at once and keep the first one that answers as the
