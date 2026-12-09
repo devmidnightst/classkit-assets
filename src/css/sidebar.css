@@ -369,6 +369,8 @@ body.browsing #nocTopZone { height: 6px; }
         transition: transform 0.22s var(--ease-out);
         z-index: 2147482300;
     }
+    /* as a drawer it slides over the page, so it needs a solid fill (on desktop it sits beside it) */
+    #tabStrip { background: var(--bg-2, #0a090d); }
     :root[data-sb-open] #tabStrip { transform: none; box-shadow: 24px 0 60px rgba(0, 0, 0, 0.5); }
     #sbToggle { left: auto; right: 10px; }
     .sb-head, :root[data-sb="collapsed"] .sb-head { height: 52px; }
@@ -401,7 +403,7 @@ body.browsing #nocTopZone { height: 6px; }
         transition: opacity 0.22s var(--ease);
     }
     :root[data-sb-open] .sb-scrim { display: block; opacity: 1; pointer-events: auto; }
-    :root[data-sb-open] :is(.weather-chip, .weather-panel, .noc-top, #nocTopZone) { visibility: hidden; }
+    :root[data-sb-open] :is(.weather-chip, .weather-panel, .noc-top, #nocTopZone, .sb-fab) { visibility: hidden; }
     .tab-close, .sb-pin-btn { opacity: 1; }
     html .noc-top, html #nocTopZone { left: 50%; }
     .sb-more { left: 280px !important; }

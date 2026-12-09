@@ -171,6 +171,7 @@ body.noc-overlay-open .ad-side {
     transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
 .link-btn:hover { background: rgba(255, 255, 255, 0.055); color: var(--fg); }
+.link-btn.ql-sl { text-decoration: none; color: var(--fg-3); } /* sponsored quick link (pq6152.js) */
 .link-btn:active { background: rgba(255, 255, 255, 0.09); }
 .link-btn:focus-visible { outline: 2px solid rgba(168, 152, 232, 0.6); outline-offset: -2px; }
 .link-btn::after {
