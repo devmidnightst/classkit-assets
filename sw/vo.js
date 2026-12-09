@@ -266,7 +266,12 @@
                 }));
                 cdnAt = i;
                 return r;
-            } catch (e) { err = e; }
+            } catch (e) {
+                // Only a failed load moves on to the next source. A script that
+                // loaded and then threw would just throw again (and run twice).
+                if (!e || e.name !== "NetworkError") throw e;
+                err = e;
+            }
         }
         throw err;
     };
