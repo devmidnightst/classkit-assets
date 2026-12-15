@@ -976,3 +976,15 @@ body.gated .chat-members { visibility: hidden; }
 
 /* The stream is a flex column that scrolls: never let rows (game cards, embeds) shrink to fit it. */
 #stream > * { flex-shrink: 0; }
+
+/* A DM header also holds the filter and call buttons: give the name the room first. */
+@media (max-width: 1500px) {
+    .convo-bar:has(.cb-av) .cb-tag { display: none; }
+}
+@media (min-width: 721px) and (max-width: 1250px) {
+    .convo-bar:has(.cb-av) ~ .ch-tools .ch-search:not(:focus-within) { width: 120px; }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+    .convo-bar:has(.cb-av) ~ .ch-tools .ch-search:not(:focus-within) { width: 34px; padding: 0; justify-content: center; }
+    .convo-bar:has(.cb-av) ~ .ch-tools .ch-search:not(:focus-within) input { flex: 0 0 0; width: 0; }
+}
