@@ -205,7 +205,8 @@
             };
             return;
         }
-        if (controller.mode() !== "static" || !origFetch) return;
+        var ticketNow = function () { try { if (root.__nocTicketRefresh) root.__nocTicketRefresh(); } catch (e) {} };
+        if (controller.mode() !== "static" || !origFetch) { ticketNow(); return; }
 
         var pending = selectBase(controller, origFetch);
 
@@ -214,6 +215,7 @@
             if (!controller.isApiUrl(raw)) return origFetch(input, init);
             return pending.then(function () { return send(controller, origFetch, input, init); });
         };
+        ticketNow();
 
         // EventSource and WebSocket can't send the X-Noc-Session header, so the
         // login goes in the url: the short-lived ticket session.js keeps when

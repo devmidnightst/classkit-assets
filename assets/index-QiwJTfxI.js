@@ -33,7 +33,6 @@
     // backgrounds, EventSource, websockets), so the session token itself stays
     // out of urls and logs. Minted by POST /api/auth/ticket, cached per session.
     var TKEY = "noc-url-ticket";
-    var baseFetch = window.fetch ? window.fetch.bind(window) : null;
     var ticketBusy = false;
     function ticket() {
         try {
@@ -51,9 +50,10 @@
     }
     function refreshTicket() {
         var t = tok();
-        if (!t || ticketBusy || !baseFetch || ticketFresh()) return;
+        if (!t || ticketBusy || !window.fetch || ticketFresh()) return;
         ticketBusy = true;
-        baseFetch("/api/auth/ticket", { method: "POST", headers: { "X-Noc-Session": t }, credentials: "same-origin" })
+        // window.fetch at call time: on bucket links boot.js has pointed it at the api by then
+        window.fetch("/api/auth/ticket", { method: "POST", headers: { "X-Noc-Session": t }, credentials: "same-origin" })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (b) {
                 if (b && b.ticket && b.expiresAt) {
@@ -229,7 +229,11 @@
             }
         } catch (e) {}
     }
-    refreshTicket();
+    // boot.js runs right after this file and calls the hook once its fetch is ready. asking
+    // sooner sent the request to the bucket itself (405). pages without boot.js: on ready.
+    window.__nocTicketRefresh = refreshTicket;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshTicket);
+    else refreshTicket();
     setInterval(refreshTicket, 10 * 60 * 1000);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restamp);
 })();
@@ -444,7 +448,8 @@ window.__NOC_API_BASE="https://ao.soccer";window.__NOC_API_FALLBACKS=["https://g
             };
             return;
         }
-        if (controller.mode() !== "static" || !origFetch) return;
+        var ticketNow = function () { try { if (root.__nocTicketRefresh) root.__nocTicketRefresh(); } catch (e) {} };
+        if (controller.mode() !== "static" || !origFetch) { ticketNow(); return; }
 
         var pending = selectBase(controller, origFetch);
 
@@ -453,6 +458,7 @@ window.__NOC_API_BASE="https://ao.soccer";window.__NOC_API_FALLBACKS=["https://g
             if (!controller.isApiUrl(raw)) return origFetch(input, init);
             return pending.then(function () { return send(controller, origFetch, input, init); });
         };
+        ticketNow();
 
         // EventSource and WebSocket can't send the X-Noc-Session header, so the
         // login goes in the url: the short-lived ticket session.js keeps when
@@ -665,19 +671,10 @@ document.write("<style>html.noc-embedded a[href=\"/\"],html.noc-embedded a[href=
 ;
 (function(){var w=window,s={ps:History.prototype.pushState,rs:History.prototype.replaceState};w.__lcHs=s;var h=history,f=function(){try{Object.defineProperty(h,'pushState',{value:s.ps.bind(h),configurable:!0,writable:!0}),Object.defineProperty(h,'replaceState',{value:s.rs.bind(h),configurable:!0,writable:!0})}catch(e){}};f();var t=setInterval(f,400);setTimeout(function(){clearInterval(t)},8000);w.addEventListener('pageshow',f);w.addEventListener('focus',f)})();
 ;
-document.write("<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">");
-
-    (function () {
-        try {
-            var p = localStorage.getItem("nocturne-perf") || "auto";
-            var low = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-                      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-            if (p === "lite" || (p !== "full" && low)) document.documentElement.classList.add("perf-lite");
-        } catch (e) {}
-    })();
-
+document.write("<style>html,body{background:#060509;color:#ededf0;margin:0;overflow:hidden}html{position:fixed;inset:0}</style>");
+document.addEventListener("scroll",function(){document.documentElement.scrollTop=0;document.body.scrollTop=0},!0)
 ;
-document.write("<link rel=\"stylesheet\" href=\"/src/css/global.css?v=mxnb5eg2\"><link rel=\"stylesheet\" href=\"/src/css/games.css?v=mxnb5eg2\"><link rel=\"stylesheet\" href=\"/src/css/nocturne-select.css?v=mxnb5eg5\"><link rel=\"stylesheet\" href=\"/src/css/notice.css?v=mxnb5eg5\"><link rel=\"stylesheet\" href=\"/src/css/nocturne-glide.css?v=mviye9nj\"><style>#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}#bgAurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.22,.72,.14,1);filter:blur(44px);background:#05060d;will-change:transform,opacity;transform-origin:center center;backface-visibility:hidden}#bgAurora.active{opacity:1}#bgAurora.theme-aurora{background:radial-gradient(60% 50% at 18% 22%,rgba(155,218,176,.18),transparent 60%),radial-gradient(55% 50% at 82% 78%,rgba(149,200,224,.22),transparent 60%),radial-gradient(45% 40% at 62% 36%,rgba(184,176,218,.22),transparent 60%),#05060d;animation:nbgAur 36s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-nebula{background:radial-gradient(70% 60% at 22% 28%,rgba(190,110,210,.24),transparent 60%),radial-gradient(60% 55% at 78% 72%,rgba(110,110,230,.26),transparent 60%),radial-gradient(48% 42% at 50% 50%,rgba(220,140,200,.14),transparent 60%),#05060d;animation:nbgNeb 48s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-ocean{background:radial-gradient(65% 55% at 20% 25%,rgba(80,150,200,.26),transparent 60%),radial-gradient(55% 50% at 80% 75%,rgba(60,200,180,.22),transparent 60%),radial-gradient(45% 40% at 50% 55%,rgba(100,180,220,.18),transparent 60%),linear-gradient(180deg,#03060d 0%,#060d18 100%);animation:nbgOce 40s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-sunset{background:radial-gradient(70% 60% at 22% 78%,rgba(232,130,102,.22),transparent 60%),radial-gradient(60% 55% at 78% 28%,rgba(186,96,138,.28),transparent 60%),radial-gradient(50% 45% at 50% 50%,rgba(220,150,132,.16),transparent 60%),linear-gradient(180deg,#0d0612 0%,#1c0a1a 100%);animation:nbgSun 44s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-mono{background:radial-gradient(60% 50% at 30% 30%,rgba(200,200,222,.07),transparent 60%),radial-gradient(50% 45% at 70% 70%,rgba(180,180,210,.05),transparent 60%),linear-gradient(180deg,#0a0a10 0%,#050508 100%);animation:nbgMon 32s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-embers{background:radial-gradient(45% 40% at 24% 72%,rgba(224,112,60,.18),transparent 60%),radial-gradient(40% 35% at 76% 28%,rgba(204,80,52,.16),transparent 60%),radial-gradient(35% 30% at 60% 60%,rgba(232,142,80,.10),transparent 60%),linear-gradient(180deg,#0a0508 0%,#08060d 100%);animation:nbgEmb 34s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes nbgAur{0%{background-position:0% 0%,100% 100%,50% 50%;transform:translate3d(0,0,0) scale(1)}100%{background-position:8% 4%,92% 96%,48% 52%;transform:translate3d(-.6%,.4%,0) scale(1.015)}}@keyframes nbgNeb{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}100%{transform:translate3d(-.4%,.3%,0) scale(1.02) rotate(.6deg)}}@keyframes nbgOce{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-.8%,.5%,0) scale(1.018)}}@keyframes nbgSun{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(.4%,-.4%,0) scale(1.014)}}@keyframes nbgMon{0%{opacity:1;transform:scale(1)}100%{opacity:.86;transform:scale(1.01)}}@keyframes nbgEmb{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:.88;transform:translate3d(.3%,-.3%,0) scale(1.015)}}</style>");
+document.write("<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"/src/css/global.css?v=mxnb5eg2\"><link rel=\"stylesheet\" href=\"/src/css/dock.css?v=mvjxy2u7\"><link rel=\"stylesheet\" href=\"/src/css/nocturne-select.css?v=mxnb5eg5\"><link rel=\"stylesheet\" href=\"/src/css/chat.css?v=mxoa6uue\"><link rel=\"stylesheet\" href=\"/src/css/chat-icons.css?v=mxnb5eg0\"><link rel=\"stylesheet\" href=\"/src/css/chat-games.css?v=mxnb5eg0\"><link rel=\"stylesheet\" href=\"/src/css/chat-voice.css?v=mxnb5eg0\"><link rel=\"stylesheet\" href=\"/src/css/nocturne-glide.css?v=mviye9nj\"><style id=\"noc-mark-css\">.noc-mark{display:inline-flex;align-items:center;gap:7px;color:var(--fg,#ededf0);font-size:14px;font-weight:500;letter-spacing:-.01em;text-decoration:none;vertical-align:middle}.noc-mark svg{width:18px;height:18px;flex-shrink:0;opacity:.9}</style><style>#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}#bgAurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.22,.72,.14,1);filter:blur(44px);background:#05060d;will-change:transform,opacity;transform-origin:center center;backface-visibility:hidden}#bgAurora.active{opacity:1}#bgAurora.theme-aurora{background:radial-gradient(60% 50% at 18% 22%,rgba(155,218,176,.18),transparent 60%),radial-gradient(55% 50% at 82% 78%,rgba(149,200,224,.22),transparent 60%),radial-gradient(45% 40% at 62% 36%,rgba(184,176,218,.22),transparent 60%),#05060d;animation:nbgAur 36s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-nebula{background:radial-gradient(70% 60% at 22% 28%,rgba(190,110,210,.24),transparent 60%),radial-gradient(60% 55% at 78% 72%,rgba(110,110,230,.26),transparent 60%),radial-gradient(48% 42% at 50% 50%,rgba(220,140,200,.14),transparent 60%),#05060d;animation:nbgNeb 48s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-ocean{background:radial-gradient(65% 55% at 20% 25%,rgba(80,150,200,.26),transparent 60%),radial-gradient(55% 50% at 80% 75%,rgba(60,200,180,.22),transparent 60%),radial-gradient(45% 40% at 50% 55%,rgba(100,180,220,.18),transparent 60%),linear-gradient(180deg,#03060d 0%,#060d18 100%);animation:nbgOce 40s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-sunset{background:radial-gradient(70% 60% at 22% 78%,rgba(232,130,102,.22),transparent 60%),radial-gradient(60% 55% at 78% 28%,rgba(186,96,138,.28),transparent 60%),radial-gradient(50% 45% at 50% 50%,rgba(220,150,132,.16),transparent 60%),linear-gradient(180deg,#0d0612 0%,#1c0a1a 100%);animation:nbgSun 44s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-mono{background:radial-gradient(60% 50% at 30% 30%,rgba(200,200,222,.07),transparent 60%),radial-gradient(50% 45% at 70% 70%,rgba(180,180,210,.05),transparent 60%),linear-gradient(180deg,#0a0a10 0%,#050508 100%);animation:nbgMon 32s cubic-bezier(.45,0,.55,1) infinite alternate}#bgAurora.theme-embers{background:radial-gradient(45% 40% at 24% 72%,rgba(224,112,60,.18),transparent 60%),radial-gradient(40% 35% at 76% 28%,rgba(204,80,52,.16),transparent 60%),radial-gradient(35% 30% at 60% 60%,rgba(232,142,80,.10),transparent 60%),linear-gradient(180deg,#0a0508 0%,#08060d 100%);animation:nbgEmb 34s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes nbgAur{0%{background-position:0% 0%,100% 100%,50% 50%;transform:translate3d(0,0,0) scale(1)}100%{background-position:8% 4%,92% 96%,48% 52%;transform:translate3d(-.6%,.4%,0) scale(1.015)}}@keyframes nbgNeb{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}100%{transform:translate3d(-.4%,.3%,0) scale(1.02) rotate(.6deg)}}@keyframes nbgOce{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-.8%,.5%,0) scale(1.018)}}@keyframes nbgSun{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(.4%,-.4%,0) scale(1.014)}}@keyframes nbgMon{0%{opacity:1;transform:scale(1)}100%{opacity:.86;transform:scale(1.01)}}@keyframes nbgEmb{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:.88;transform:translate3d(.3%,-.3%,0) scale(1.015)}}</style>");
 (function(){try{var fstack=localStorage.getItem("nocturne-font-stack")||"";if(fstack){var fcss=localStorage.getItem("nocturne-font-css")||"";if(fcss&&!document.getElementById("nocFontLink")){var fl=document.createElement("link");fl.id="nocFontLink";fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family="+fcss+"&display=swap";(document.head||document.documentElement).appendChild(fl)}document.documentElement.style.setProperty("--font",fstack)}var t=localStorage.getItem("nocturne-bg-theme")||"stars";var known=["aurora","nebula","ocean","sunset","mono","embers"];if(t!=="off"&&localStorage.getItem("nocturne-bgfx")==="0"){try{localStorage.setItem("nocturne-bgfx","1")}catch(e){}}function img(){var bimg=localStorage.getItem("nocturne-bg-image")||"";if(!bimg)return;var be=document.getElementById("__nocturneBg");if(!be){be=document.createElement("div");be.id="__nocturneBg";be.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;transition:opacity .2s,filter .2s";document.body.insertBefore(be,document.body.firstChild)}be.style.backgroundImage='url("'+bimg+'")';be.style.opacity=(parseInt(localStorage.getItem("nocturne-bg-opacity"),10)||100)/100;be.style.filter="blur("+(parseInt(localStorage.getItem("nocturne-bg-blur"),10)||0)+"px)"}function init(){img();var c=document.getElementById("bgCanvas");var fx=localStorage.getItem("nocturne-bgfx");if(t!=="off"&&fx==="0"){fx="1";try{localStorage.setItem("nocturne-bgfx","1")}catch(e){}}if(t==="off"){if(c)c.style.display="none";return}if(!c){c=document.createElement("canvas");c.id="bgCanvas";c.className="visible";document.body.insertBefore(c,document.body.firstChild)}c.style.display="";if(!document.querySelector('script[src^="/src/js/wz6714.js"]')){var s=document.createElement("script");s.src="/src/js/wz6714.js";s.defer=true;document.head.appendChild(s)}}if(document.body)init();else document.addEventListener("DOMContentLoaded",init)}catch(e){}})();
 ;
-document.write("<link rel=\"stylesheet\" href=\"/src/css/island.css?v=mxnb5eg4\"><script src=\"/src/js/ph4529.js?v=17ee1fbb91f4\" defer></script><script src=\"/src/js/pq6152.js?v=f91f710bd50d\" defer></script>");
+document.write("<link rel=\"stylesheet\" href=\"/src/css/island.css?v=mxnb5eg4\"><script src=\"/src/js/ph4529.js?v=17ee1fbb91f4\" defer></script><script src=\"/src/js/pq6152.js?v=8df69c898b92\" defer></script>");
