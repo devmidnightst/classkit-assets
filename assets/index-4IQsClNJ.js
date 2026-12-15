@@ -33,7 +33,7 @@
     // backgrounds, EventSource, websockets), so the session token itself stays
     // out of urls and logs. Minted by POST /api/auth/ticket, cached per session.
     var TKEY = "noc-url-ticket";
-    var ticketBusy = false;
+    var ticketBusy = false, ticketAsked = false;
     function ticket() {
         try {
             var t = tok();
@@ -51,7 +51,7 @@
     function refreshTicket() {
         var t = tok();
         if (!t || ticketBusy || !window.fetch || ticketFresh()) return;
-        ticketBusy = true;
+        ticketBusy = true; ticketAsked = true;
         // window.fetch at call time: on bucket links boot.js has pointed it at the api by then
         window.fetch("/api/auth/ticket", { method: "POST", headers: { "X-Noc-Session": t }, credentials: "same-origin" })
             .then(function (r) { return r.ok ? r.json() : null; })
@@ -232,8 +232,8 @@
     // boot.js runs right after this file and calls the hook once its fetch is ready. asking
     // sooner sent the request to the bucket itself (405). pages without boot.js: on ready.
     window.__nocTicketRefresh = refreshTicket;
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshTicket);
-    else refreshTicket();
+    if (document.readyState !== "loading") refreshTicket();
+    else document.addEventListener("DOMContentLoaded", function () { if (!ticketAsked) refreshTicket(); });
     setInterval(refreshTicket, 10 * 60 * 1000);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restamp);
 })();
