@@ -222,7 +222,7 @@ body { display: flex; flex-direction: column; }
 #codeStatusBar .sep { color: var(--dim); }
 #codeStatusBar .key { color: var(--fg-2); }
 
-#stStatus.flash { color: var(--accent); animation: stFlash 0.7s var(--ease); }
+#stStatus.flash { animation: stFlash 0.7s var(--ease); }
 
 @keyframes stFlash {
     0%   { color: #fff;  }
@@ -591,7 +591,7 @@ body { display: flex; flex-direction: column; }
 .ol-info  { color: var(--fg-3); }
 .ol-warn  { color: #e0c17c; }
 .ol-error { color: #e07cb8; }
-.ol-meta  { color: var(--fg-3); font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 6px; padding-bottom: 2px; }
+.ol-meta  { color: var(--fg-3); font-size: 10.5px; letter-spacing: 0.02em; padding-top: 6px; padding-bottom: 2px; }
 
 .monaco-editor .cursor {
     transition: opacity 0.12s var(--ease) !important;
@@ -945,6 +945,7 @@ body.agent-running-phase .ao-dot::after { animation-delay: 0.55s; }
 .wz-tpl small { font-size: 10.5px; color: var(--fg-3); line-height: 1.4; }
 .wz-modellabel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg-2); margin-top: 10px; }
 .wz-modellabel select { flex: 1; }
+.wz-modellabel .noc-select { flex: 1; min-width: 0; }
 @media (max-width: 560px) {
     .proj-actions { grid-template-columns: repeat(2, 1fr); }
     .wz-grid, .wz-tpls { grid-template-columns: 1fr; }

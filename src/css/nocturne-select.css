@@ -243,3 +243,16 @@
     .noc-select-trigger.noc-select-bare:not(.noc-select-disabled):active { transform: none; }
     .noc-select[data-swap] .noc-select-label { animation: none; }
 }
+.reduce-motion .noc-select-menu,
+.reduce-motion .noc-select-menu[data-state="open"],
+.perf-min .noc-select-menu,
+.perf-min .noc-select-menu[data-state="open"] {
+    transform: none !important;
+}
+.reduce-motion .noc-select-pill, .perf-min .noc-select-pill { transition: opacity 150ms ease; }
+.reduce-motion .noc-select-caret, .perf-min .noc-select-caret { transition: none; }
+.reduce-motion .noc-select-trigger.noc-select-bare, .perf-min .noc-select-trigger.noc-select-bare { transition: background-color 100ms ease; }
+.reduce-motion .noc-select-trigger.noc-select-bare:not(.noc-select-disabled):active,
+.perf-min .noc-select-trigger.noc-select-bare:not(.noc-select-disabled):active { transform: none; }
+.reduce-motion .noc-select[data-swap] .noc-select-label,
+.perf-min .noc-select[data-swap] .noc-select-label { animation: none; }

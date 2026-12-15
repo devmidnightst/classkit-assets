@@ -3,7 +3,7 @@
    toolbar, page frames, loader, error page) offsets itself by var(--sb-w), so the
    workspace moves as one. anime.js tweens --sb-w (see mo3318.js); the values below
    are the resting states, and labels fade in css so nothing wraps or clips.
-   Corners are square everywhere: the system is built from rectangles and hairlines. */
+   Corners are soft: rows and the active indicator use --r-sm, menus use --r-md. */
 
 :root { --sb-w: 232px; --row-h: 34px; }
 :root[data-sb="collapsed"] { --sb-w: 56px; }
@@ -17,6 +17,7 @@
     width: var(--sb-w);
     z-index: 51;
     flex-direction: column;
+    --sb-surface: var(--bg);
     background: transparent;
     border-right: 1px solid var(--line);
     overflow: hidden;
@@ -74,7 +75,7 @@
 }
 .sb-icon-btn svg { width: 16px; height: 16px; stroke-width: 1.5; }
 .sb-icon-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--fg); }
-.sb-icon-btn:focus-visible { outline: 2px solid rgba(168, 152, 232, 0.6); outline-offset: -2px; }
+.sb-icon-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -2px; }
 
 #sbToggle {
     position: absolute;
@@ -113,7 +114,7 @@
 }
 .tab-add:hover svg, .sb-item:hover svg, .sb-app:hover svg, .sb-pin:hover svg { color: var(--fg-2); }
 :is(.tab-item, .tab-add, .sb-item, .sb-app, .sb-pin, .sb-more-btn):focus-visible {
-    outline: 2px solid rgba(168, 152, 232, 0.6);
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
     outline-offset: -2px;
 }
 
@@ -164,6 +165,7 @@
     top: 0;
     width: 0;
     height: var(--row-h);
+    border-radius: var(--r-sm);
     background: rgba(255, 255, 255, 0.07);
     pointer-events: none;
     opacity: 0;
@@ -209,9 +211,11 @@ html:not([data-motion]) .tab-item.active { background: rgba(255, 255, 255, 0.07)
     width: 100%;
     margin-top: 4px;
     z-index: 2;
-    background: transparent;
+    /* solid while stuck, so scrolled tab rows never show through it */
+    background: var(--sb-surface);
     color: var(--fg-3);
 }
+.tab-add:hover { background: linear-gradient(rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.045)) var(--sb-surface); }
 .sb-kbd { margin-left: auto; color: var(--fg-3); font-family: inherit; font-size: 11px; opacity: 0; }
 .tab-add:hover .sb-kbd, .tab-add:focus-visible .sb-kbd { opacity: 1; }
 :root[data-sb="collapsed"] .tab-add:hover .sb-kbd { opacity: 0; }
@@ -368,9 +372,15 @@ body.browsing #nocTopZone { height: 6px; }
         transform: translateX(-100%);
         transition: transform 0.22s var(--ease-out);
         z-index: 2147482300;
+        /* a solid surface: the drawer slides over the page, which must not show through */
+        --sb-surface: var(--bg-2);
+        background: var(--sb-surface);
     }
-    /* as a drawer it slides over the page, so it needs a solid fill (on desktop it sits beside it) */
-    #tabStrip { background: var(--bg-2, #0a090d); }
+    /* the drawer is always full width, so a collapsed desktop setting must not hide its labels */
+    :root[data-sb="collapsed"] :is(.tab-title, .sb-app-label, .sb-brand-name, .sb-item span, .online-label,
+        .online-num, .tab-add span, .sb-label, .sb-more-count) { opacity: 1; }
+    :root[data-sb="collapsed"] .tab-title { visibility: visible; }
+    :root[data-sb="collapsed"] :is(.tab-close, .sb-pin-btn) { opacity: 1; pointer-events: auto; }
     :root[data-sb-open] #tabStrip { transform: none; box-shadow: 24px 0 60px rgba(0, 0, 0, 0.5); }
     #sbToggle { left: auto; right: 10px; }
     .sb-head, :root[data-sb="collapsed"] .sb-head { height: 52px; }
@@ -406,7 +416,15 @@ body.browsing #nocTopZone { height: 6px; }
     :root[data-sb-open] :is(.weather-chip, .weather-panel, .noc-top, #nocTopZone, .sb-fab) { visibility: hidden; }
     .tab-close, .sb-pin-btn { opacity: 1; }
     html .noc-top, html #nocTopZone { left: 50%; }
-    .sb-more { left: 280px !important; }
+    /* menus open over the drawer and its scrim, inside the drawer's width */
+    .sb-more { left: 8px !important; width: 256px; max-width: calc(100vw - 16px); z-index: 2147482350; }
+    .tab-menu { z-index: 2147482400; }
+}
+
+/* narrow phones: the centred island would cover the label, so keep the menu button icon-only */
+@media (max-width: 400px) {
+    body:not(.browsing) .sb-fab { width: 38px; padding: 0; }
+    body:not(.browsing) .sb-fab::after { content: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

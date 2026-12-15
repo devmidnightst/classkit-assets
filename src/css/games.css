@@ -234,6 +234,9 @@ main { padding: 0 24px 64px; animation: fadeIn 0.25s var(--ease); }
 .gc-tile:hover .star-icon, .gc-tile:focus-within .star-icon, .star-icon.starred { opacity: 1; }
 .star-icon:hover { color: #fff; }
 .star-icon.starred { color: #e5c565; }
+.star-icon svg { display: block; pointer-events: none; }
+.star-icon.starred svg { fill: currentColor; }
+.chip svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; pointer-events: none; }
 
 /* loading and empty states */
 #loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 0; color: var(--fg-3); font-size: 13px; }
@@ -539,6 +542,12 @@ footer {
 body.performance-mode *,
 body.performance-mode *::before,
 body.performance-mode *::after { animation: none !important; transition: none !important; }
+/* loading spinners keep turning, or a long wait looks frozen */
+@media (prefers-reduced-motion: no-preference) {
+    body.performance-mode .spinner,
+    body.performance-mode .gspinner,
+    body.performance-mode .noc-spokes { animation: noc-spokes-spin 1s linear infinite !important; }
+}
 body.performance-mode .gc-tile { opacity: 1 !important; transform: none !important; }
 
 body.smooth-mode .gc-tile:hover { transform: translateY(-6px) scale(1.075); }
@@ -616,6 +625,7 @@ html.perf-lite .gc-tile:hover .card-thumb { transform: none !important; }
     transition: background 0.2s var(--ease);
 }
 .cloud-play-btn:hover { background: #fff; }
+.cloud-play-btn svg { flex-shrink: 0; margin-right: 5px; pointer-events: none; }
 
 /* ── Cloud gaming viewer ─────────────────────────────────────────────────────── */
 

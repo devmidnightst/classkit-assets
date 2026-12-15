@@ -476,7 +476,9 @@ body { overflow: hidden; }
 .ai-tool-toggle:hover { background: rgba(255, 255, 255, 0.04); }
 .ai-tool-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--fg-3); transition: color 0.25s var(--ease); }
 .ai-tool-lucide { width: 16px; height: 16px; }
-.ai-tool.active .ai-tool-icon { color: var(--accent); animation: aiToolSpin 1.8s linear infinite; }
+.ai-tool.active .ai-tool-icon { color: var(--accent); }
+.ai-tool.active:not(.noc-computer) .ai-tool-icon { animation: aiToolSpin 1.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ai-tool.active:not(.noc-computer) .ai-tool-icon { animation: none; } }
 .ai-tool.done .ai-tool-icon { color: var(--accent-2); }
 .ai-tool.error .ai-tool-icon, .ai-tool.error .ai-tool-label { color: #e08a8a; }
 @keyframes aiToolSpin {

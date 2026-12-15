@@ -7,21 +7,8 @@
     pointer-events: none;
 }
 
-.tab-frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: none;
-    background: var(--bg);
-    color-scheme: dark;
-    pointer-events: auto;
-}
-
-.tab-frame.active.visible { display: block; }
-.tab-frame.active { display: block; visibility: hidden; }
-.tab-frame.active.visible { visibility: visible; }
+/* .tab-frame iframes live in a closed shadow root under #viewStack; their
+   styles are set in kf2093.js (_frameStyle), not here. */
 
 @media (max-width: 720px) {
     #viewStack { top: 50px; }

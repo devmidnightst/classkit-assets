@@ -50,3 +50,6 @@ body{overflow-y:auto}
 .vc-auth-wall a.vc-gate-btn{display:inline-block;padding:9px 18px;min-height:32px;box-sizing:border-box;border-radius:var(--r-sm,6px);background:var(--accent,#a898e8);color:#0a090d;font-weight:600;font-size:13px;text-decoration:none}
 .vc-auth-wall a.vc-gate-btn:hover{filter:brightness(1.08)}
 .vc-auth-wall a.vc-gate-btn:focus-visible{outline:2px solid var(--accent,#a898e8);outline-offset:2px}
+body:has(.vc-toolbar.visible) #dock{bottom:85px}
+body:has(.vc-toolbar.visible) .voice-wrap{padding-bottom:150px}
+@media(max-width:480px){.vc-toolbar{flex-wrap:wrap;row-gap:8px}.vc-tb-info{position:static;order:-1;flex-basis:100%;text-align:center;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body:has(.vc-toolbar.visible) #dock{bottom:108px}body:has(.vc-toolbar.visible) .voice-wrap{padding-bottom:172px}}

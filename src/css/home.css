@@ -173,7 +173,7 @@ body.noc-overlay-open .ad-side {
 .link-btn:hover { background: rgba(255, 255, 255, 0.055); color: var(--fg); }
 .link-btn.ql-sl { text-decoration: none; color: var(--fg-3); } /* sponsored quick link (pq6152.js) */
 .link-btn:active { background: rgba(255, 255, 255, 0.09); }
-.link-btn:focus-visible { outline: 2px solid rgba(168, 152, 232, 0.6); outline-offset: -2px; }
+.link-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -2px; }
 .link-btn::after {
     content: "";
     width: 10px;
@@ -227,7 +227,7 @@ body.noc-overlay-open .home-foot { display: none; }
     transition: color 0.15s var(--ease), background 0.15s var(--ease);
 }
 .home-foot a:hover { color: var(--fg); background: rgba(255, 255, 255, 0.05); }
-.home-foot a:focus-visible { outline: 2px solid rgba(168, 152, 232, 0.6); outline-offset: -2px; }
+.home-foot a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -2px; }
 .home-foot .discord-chip-icon { width: 13px; height: 13px; }
 .ver { margin-left: 8px; padding: 6px 0 6px 10px; border-left: 1px solid var(--line-2); color: var(--fg-3); opacity: 0.45; font-size: 10px; font-variant-numeric: tabular-nums; user-select: none; }
 

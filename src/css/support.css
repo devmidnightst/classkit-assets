@@ -140,6 +140,6 @@ body { height: auto; overflow-y: auto; }
     font-size: 0;
 }
 .support-submit.is-sent .support-submit-label::before {
-    content: "Sent ✓";
+    content: "Sent";
     font-size: 13.5px;
 }

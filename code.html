@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><title>Nocturne - Code</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mx93gyjt" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/nocturne-select.css?v=mviw90th" as="style"><link rel="preload" href="/src/css/code.css?v=mx98w0zr" as="style"><link rel="preload" href="/src/css/ai.css?v=mvjxy2u4" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mvjxy2u9" as="style"><link rel="preload" href="/src/js/ph4529.js?v=a6a160933ecd" as="script"><link rel="preload" href="/src/js/pq6152.js?v=7425f373fadc" as="script"><link rel="preload" href="/src/js/be9460.js?v=0b1e27b160e7" as="script"><link rel="preload" href="/cap.js" as="script"><link rel="modulepreload" href="/src/js/nx8924.js"><link rel="preload" href="/src/js/gd4170.js?v=679513e5c4c4" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><link rel="preload" href="/src/js/wz6714.js?v=d42d663d8a96" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-qEekgefm.js"></script></head><body><canvas id="bgCanvas" class="visible"></canvas>
+<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><title>Nocturne - Code</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mxnb5eg2" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/nocturne-select.css?v=mxnb5eg5" as="style"><link rel="preload" href="/src/css/code.css?v=mxnb5eg1" as="style"><link rel="preload" href="/src/css/ai.css?v=mvjxy2u4" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mxnb5eg4" as="style"><link rel="preload" href="/src/js/ph4529.js?v=17ee1fbb91f4" as="script"><link rel="preload" href="/src/js/pq6152.js?v=f91f710bd50d" as="script"><link rel="preload" href="/src/js/be9460.js?v=7761b52c7369" as="script"><link rel="preload" href="/cap.js" as="script"><link rel="modulepreload" href="/src/js/nx8924.js"><link rel="preload" href="/src/js/gd4170.js?v=271336997329" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><link rel="preload" href="/src/js/wz6714.js?v=48dd25062040" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-OxUajGOB.js"></script></head><body><canvas id="bgCanvas" class="visible"></canvas>
 
 <div id="codeTopbar">
     <div class="ct-brand">
@@ -31,8 +31,6 @@
             <option value="graphql">GraphQL</option>
         </optgroup>
         <optgroup label="Compiled &amp; more">
-            <option value="kotlin">Kotlin</option>
-            <option value="dart">Dart</option>
             <option value="c">C</option>
             <option value="cpp">C++</option>
             <option value="csharp">C#</option>
@@ -61,7 +59,9 @@
             <option value="lisp">Lisp</option>
             <option value="zig">Zig</option>
         </optgroup>
-        <optgroup label="Other">
+        <optgroup label="Edit only">
+            <option value="kotlin">Kotlin</option>
+            <option value="dart">Dart</option>
             <option value="plaintext">Plain text</option>
         </optgroup>
     </select>
@@ -88,7 +88,7 @@
     <button id="btnUpload" class="ct-icon" title="Upload file">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
     </button>
-    <input type="file" id="uploadInput" multiple style="display:none" accept=".js,.ts,.py,.html,.htm,.css,.json,.md,.markdown,.sql,.rs,.go,.c,.cpp,.cc,.h,.hpp,.cs,.java,.swift,.rb,.php,.lua,.sh,.bash,.r,.pl,.scala,.hs,.cr,.d,.ex,.exs,.erl,.groovy,.jl,.nim,.ml,.pas,.lisp,.lsp,.zig,.txt">
+    <input type="file" id="uploadInput" multiple style="display:none" accept=".js,.mjs,.cjs,.jsx,.ts,.tsx,.py,.pyw,.html,.htm,.xhtml,.css,.scss,.sass,.less,.styl,.vue,.svelte,.xml,.svg,.yaml,.yml,.toml,.ini,.cfg,.conf,.graphql,.gql,.json,.json5,.jsonc,.md,.markdown,.sql,.rs,.go,.c,.cpp,.cc,.cxx,.h,.hpp,.hh,.cs,.java,.kt,.kts,.dart,.coffee,.clj,.cljs,.dockerfile,.swift,.rb,.php,.lua,.sh,.bash,.r,.pl,.pm,.scala,.sc,.hs,.cr,.d,.ex,.exs,.erl,.groovy,.jl,.nim,.ml,.pas,.pp,.lisp,.lsp,.cl,.zig,.txt">
     <button id="btnStdin" class="ct-icon" title="Program input (stdin)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
     </button>
@@ -257,9 +257,9 @@
     </div>
 
     <div class="ai-settings">
-        <label>Model
-            <select id="aiModelSelect"></select>
-        </label>
+        <div class="ai-set-row">Model
+            <select id="aiModelSelect" aria-label="Model"></select>
+        </div>
         <label>
             <span>Include current code</span>
             <input type="checkbox" id="aiIncludeCode" checked>
@@ -276,7 +276,7 @@
 </aside>
 
 <nav id="dock"></nav>
-<script src="/src/js/lr2815.js?v=d820b1042c41" defer></script>
-<script src="/src/js/qt3674.js?v=a49a6f83ef18" defer></script>
+<script src="/src/js/lr2815.js?v=39b287cafb88" defer></script>
+<script src="/src/js/qt3674.js?v=df4c806f406a" defer></script>
 
-<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script><script src="/assets/index-8U6wtFH8.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script><script src="/assets/index-VwyoZCxb.js"></script></body></html>

@@ -143,8 +143,7 @@ html.pillar-off #bgCanvas { display: none !important; }
     backface-visibility: hidden;
 }
 
-#bgAurora,
-#bgAurora.active { display: none !important; opacity: 0 !important; }
+#bgAurora.active { opacity: 1; }
 
 #bgAurora.theme-aurora {
     background:
@@ -242,7 +241,7 @@ html.pillar-off #bgCanvas { display: none !important; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.09); border-radius: var(--r-sm, 6px); }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.16); }
 
-::selection { background: rgba(168, 152, 232, 0.154); color: #fff; }
+::selection { background: color-mix(in srgb, var(--accent) 15.4%, transparent); color: #fff; }
 
 button, input, textarea, select { font-family: inherit; color: inherit; outline: none; }
 button { cursor: pointer; background: none; border: none; }
@@ -299,6 +298,13 @@ html.perf-min *::after {
 html.perf-min #bgParticles,
 html.perf-min .noc-canvas {
     display: none !important;
+}
+/* Loaders keep spinning on Low, or every wait looks hung. */
+html.perf-min :is(.noc-spokes, .spinner, .spin, .mu-spin, .isl-spinner, .gspinner, .yt-spinner, .yt-video-ring, .vm-spin, .rr-mini-spin, .cstep-ring, .sc-spin),
+html.perf-min .sbtn-spin::before,
+html.perf-min #codeBooting::before {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
 }
 
 @keyframes slideUp {

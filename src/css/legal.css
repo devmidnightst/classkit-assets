@@ -1,5 +1,5 @@
 
-body { height: auto; overflow-y: auto; }
+body { height: 100%; overflow-y: auto; }
 
 .doc-wrap { max-width: 780px; margin: 0 auto; padding: 48px 32px 120px; position: relative; z-index: 2; }
 .doc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; opacity: 0; animation: slideDown 0.5s var(--ease) forwards; }

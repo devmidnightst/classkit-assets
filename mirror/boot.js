@@ -215,14 +215,35 @@
             return pending.then(function () { return send(controller, origFetch, input, init); });
         };
 
+        // EventSource and WebSocket can't send the X-Noc-Session header, so the
+        // login goes in the url: the short-lived ticket session.js keeps when
+        // there is one, else the token. Without it the server answers 401.
+        var withLogin = function (href) {
+            try {
+                var token = controller.sessionToken();
+                var url = new root.URL(href);
+                if (!token || url.searchParams.has("_noc_session") || url.searchParams.has("sid")) return href;
+                var cred = token;
+                try {
+                    var c = JSON.parse(root.localStorage.getItem("noc-url-ticket") || "null");
+                    if (c && c.s === token.slice(0, 12) && c.exp - Date.now() > 300000 && /^nt_[A-Za-z0-9_-]+$/.test(c.t || "")) cred = c.t;
+                } catch (e) {}
+                url.searchParams.set("_noc_session", cred);
+                return url.href;
+            } catch (e) { return href; }
+        };
+
         if (root.EventSource) {
             var OrigES = root.EventSource;
             var WrappedES = function (url, options) {
                 var next = controller.rewrite(url);
                 if (next.block) throw new Error("cdn origin cannot host the app");
-                return new OrigES(next.url, options);
+                return new OrigES(next.api ? withLogin(next.url) : next.url, options);
             };
             WrappedES.prototype = OrigES.prototype;
+            WrappedES.CONNECTING = OrigES.CONNECTING;
+            WrappedES.OPEN = OrigES.OPEN;
+            WrappedES.CLOSED = OrigES.CLOSED;
             root.EventSource = WrappedES;
         }
 
@@ -232,7 +253,8 @@
                 var next = controller.rewrite(String(url));
                 if (next.block) throw new Error("cdn origin cannot host the app");
                 if (!next.api) return protocols === undefined ? new OrigWS(url) : new OrigWS(url, protocols);
-                return protocols === undefined ? new OrigWS(next.url) : new OrigWS(next.url, protocols);
+                var href = withLogin(next.url);
+                return protocols === undefined ? new OrigWS(href) : new OrigWS(href, protocols);
             };
             WrappedWS.prototype = OrigWS.prototype;
             WrappedWS.CONNECTING = OrigWS.CONNECTING;

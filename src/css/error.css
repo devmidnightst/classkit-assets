@@ -15,6 +15,8 @@
 }
 
 #errorPage.visible { display: flex; }
+/* no toolbar above it (errors raised from the home search) */
+#toolbar:not(.visible) ~ #errorPage { top: 0; }
 
 .err-title {
     font-size: 16px;
