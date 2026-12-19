@@ -6,7 +6,8 @@
 // the html/css/js/api calls the page needs before it can draw anything.
 //
 // This holds back low-priority requests while render-critical ones are running:
-//   high  (never held): pages, frames, scripts, styles, workers, fetch/xhr
+//   nav   (never held): navigations, iframes, frames
+//   high  (capped): scripts, styles, workers, fetch/xhr, json
 //   mid   (lightly held): fonts
 //   low   (held): images, audio, video, tracks, embeds, everything else
 // A held request still goes out after a short wait, so nothing starves, and the
@@ -15,6 +16,7 @@
 (function (g) {
     var HIGH = { "": 1, document: 1, iframe: 1, frame: 1, style: 1, script: 1, worker: 1, sharedworker: 1, serviceworker: 1, manifest: 1, xslt: 1, json: 1 };
     var MID = { font: 1 };
+    var NAV = { document: 1, iframe: 1, frame: 1 };
     var EARLY = { "": 1, document: 1, iframe: 1, frame: 1 };
     var HOLD_MS = 20000;       // a slot is never kept longer than this (long media streams)
     var GRACE_MS = 150;        // pages discover the next script right after one finishes
@@ -43,15 +45,16 @@
         return typeof c.downlink === "number" && c.downlink > 0 && c.downlink < 1.5;
     }
 
-    // [unused, mid cap, low cap, max wait]
+    // [high cap, mid cap, low cap, max wait]
     function limits(now) {
         var slow = isSlow();
         stats.slow = slow;
         var busy = active[0] > 0 || now - lastHigh < GRACE_MS;
-        // On a fast link the bottleneck is the page main thread (rewrite), not
-        // bandwidth: holding images there only delayed them ~3s (measured 2026-12-17).
-        if (busy) return slow ? [0, 2, 1, 8000] : [0, Infinity, Infinity, 3000];
-        return slow ? [0, 6, 4, 8000] : [0, Infinity, Infinity, 3000];
+        // The engine RPCs every request to the page main thread for fetch + TLS +
+        // rewrite. Unlimited concurrent highs floods the main thread and freezes
+        // the UI on heavy sites. 6 is a practical cap; slow gets 3.
+        if (busy) return slow ? [3, 2, 1, 8000] : [6, 4, 2, 3000];
+        return slow ? [4, 6, 4, 8000] : [8, Infinity, Infinity, 3000];
     }
 
     function schedule(ms) {
@@ -67,7 +70,7 @@
         for (var i = 0; i < queue.length; i++) {
             var it = queue[i];
             var waited = now - it.at;
-            var forced = waited >= lim[3];
+            var forced = it.cls > 0 && waited >= lim[3];
             if (active[it.cls] < lim[it.cls] || forced) {
                 queue.splice(i--, 1);
                 if (forced) stats.forced++;
@@ -128,8 +131,10 @@
         stats[cls === 0 ? "high" : cls === 1 ? "mid" : "low"]++;
         if (!g.__nocPriority) return run();
         return new Promise(function (resolve, reject) {
-            var it = { cls: cls, at: Date.now(), run: run, resolve: resolve, reject: reject, signal: req.signal, early: cls === 0 && (req.mode === "navigate" || EARLY[req.destination || ""] === 1) };
-            if (cls === 0) { start(it); return; }
+            var d = req.destination || "";
+            var isNav = req.mode === "navigate" || NAV[d] === 1;
+            var it = { cls: cls, at: Date.now(), run: run, resolve: resolve, reject: reject, signal: req.signal, early: cls === 0 && (isNav || EARLY[d] === 1) };
+            if (isNav) { start(it); return; }
             var lim = limits(it.at);
             if (!queue.length && active[cls] < lim[cls]) { start(it); return; }
             stats.held++;
