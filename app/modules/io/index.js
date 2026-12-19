@@ -188,6 +188,7 @@ var CLOSURE_DTORS = typeof FinalizationRegistry === "undefined" ? { register: ()
 function makeMutClosure(arg0, arg1, dtor, f) {
   const state = { a: arg0, b: arg1, cnt: 1, dtor };
   const real = (...args) => {
+    if (state.a === 0) return;
     state.cnt++;
     const a = state.a;
     state.a = 0;
@@ -209,6 +210,7 @@ function makeMutClosure(arg0, arg1, dtor, f) {
 function makeClosure(arg0, arg1, dtor, f) {
   const state = { a: arg0, b: arg1, cnt: 1, dtor };
   const real = (...args) => {
+    if (state.a === 0) return;
     state.cnt++;
     try {
       return f(state.a, state.b, ...args);
@@ -1512,7 +1514,8 @@ var EpoxyTransport = class {
   setopt(opts2, opt) {
     if (this.opts[opt] != null) opts2[opt] = this.opts[opt];
   }
-  async init() {
+  init() { if (this.ready && this.client) return Promise.resolve(); var self = this; if (!this.__nocInitP) this.__nocInitP = this.__nocInit0().catch(function (e) { self.__nocInitP = null; throw e; }); return this.__nocInitP; }
+  async __nocInit0() {
     await epoxy_bundled_default();
     let options = new _TnClientOptions();
     options.user_agent = navigator.userAgent;
@@ -1659,6 +1662,180 @@ var EpoxyTransport = class {
         }
     ];
 }
+  __nocDest(o) {
+    var h = o.headers || {}, k, acc = "";
+    for (k in h) {
+        var lk = k.toLowerCase();
+        if (lk === "sec-fetch-dest") return String(h[k]).toLowerCase();
+        if (lk === "accept") acc = String(h[k]).toLowerCase();
+    }
+    // No Sec-Fetch-Dest (the other engine): guess from Accept, else unknown.
+    if (/text\/html/.test(acc)) return "document";
+    if (/^image\//.test(acc)) return "image";
+    if (/^text\/css/.test(acc)) return "style";
+    return "";
+}
+  __nocTry(u, o, force) {
+    var self = this, T = self.__nocT || {}, muxRe = /MuxTaskEnded|Multiplexor task ended|Http2.*Reset|Reset.*Http2/i, deadRe = /SendRequest|BrokenPipe|broken pipe|ChannelClosed|IncompleteMessage|connection closed before|connection reset|ConnectionReset|GoAway|GOAWAY|REFUSED_STREAM|tls handshake eof/i;
+    var method = String(o.method || "GET"), dest = self.__nocDest(o);
+    var streamBody = typeof ReadableStream === "function" && o.body instanceof ReadableStream;
+    // force: our own refetch/resume of a response that already answered with
+    // a body, so never a long-poll; its head is always watched.
+    var watch = /^(GET|HEAD)$/i.test(method) && !streamBody && (force || (dest !== "" && dest !== "empty"));
+    var st = globalThis.__nocWd || (globalThis.__nocWd = { watched: 0, headStall: 0, bodyRefetch: 0, bodyStall: 0 });
+    var stalls = 0;
+    if (watch) st.watched++;
+    return (async function () {
+        for (var i = 0; ; i++) {
+            try {
+                if (self.__nocDead) await self.__nocRevive();
+                if (!watch) return await self.client.fetch(u, o);
+                // Hedge, not abort: after `lim` with no head the first attempt keeps
+                // going and a second one starts on a fresh tunnel; whichever answers
+                // first wins and the loser's body is cancelled. A slow (not stuck)
+                // origin then costs no extra wait.
+                var cl = self.client, lim = force ? (T.headForce || 6000) : (T.head || 10000), lim2 = T.head2 || 25000;
+                return await new Promise(function (resolve, reject) {
+                    var done = false, live = 0, timer = 0;
+                    var drop = function (r) { try { if (r && r.body && r.body.cancel) r.body.cancel().catch(function () {}); } catch (x) {} };
+                    var finish = function (ok, v) { if (done) { if (ok) drop(v); return; } done = true; clearTimeout(timer); (ok ? resolve : reject)(v); };
+                    var go = function (c) {
+                        live++;
+                        var p;
+                        try { p = c.fetch(u, o); } catch (e) { p = Promise.reject(e); }
+                        p.then(function (r) { live--; finish(true, r); }, function (e) {
+                            live--;
+                            // Fail only when no other attempt is still running.
+                            if (!live) finish(false, e);
+                        });
+                    };
+                    go(cl);
+                    timer = setTimeout(function () {
+                        if (done) return;
+                        st.headStall++; stalls++;
+                        self.__nocRotate(cl);
+                        go(self.client);
+                        timer = setTimeout(function () {
+                            var e = new Error("stalled stream: no response in " + (lim + lim2) + "ms"); e.__nocStall = 1; finish(false, e);
+                        }, lim2);
+                    }, lim);
+                });
+            } catch (e) {
+                if (e && e.__nocStall) throw e;
+                var m = String(e && (e.message || e)), mux = muxRe.test(m);
+                if (mux) self.__nocDead = true;
+                if (i >= (mux ? 3 : 2) || streamBody || !(mux || deadRe.test(m)) || (!/^(GET|HEAD|OPTIONS|PUT|DELETE)$/i.test(method) && !/\(Connect,/.test(m))) throw e;
+                if (mux) await self.__nocRevive(); else await new Promise(function (r) { setTimeout(r, 50 * (i + 1)); });
+            }
+        }
+    })();
+}
+  __nocBody(res, u, o) {
+    var self = this, T = self.__nocT || {};
+    var b = res && res.body;
+    if (!b || typeof b.getReader !== "function" || typeof ReadableStream !== "function") return res;
+    var raw = function (r, n) { var h = (r && r.rawHeaders) || {}, k, v; for (k in h) if (k.toLowerCase() === n) { v = h[k]; return String(Array.isArray(v) ? v[0] : v).trim(); } return ""; };
+    var hv = function (r, n) { return raw(r, n).toLowerCase(); };
+    var ct = hv(res, "content-type"), len = hv(res, "content-length"), dest = self.__nocDest(o);
+    if (/event-stream|multipart\/x-mixed-replace|ndjson|grpc|stream\+json/.test(ct)) return res;
+    if ((dest === "" || dest === "empty") && !len) return res;
+    var media = /^(video|audio)\//.test(ct) || dest === "video" || dest === "audio" || dest === "track";
+    var gap = media ? (T.media || 30000) : len ? (T.gap || 8000) : (T.gapChunked || 20000);
+    var again = /^(GET|HEAD)$/i.test(String(o.method || "GET")) && !(typeof ReadableStream === "function" && o.body instanceof ReadableStream);
+    var st = globalThis.__nocWd || (globalThis.__nocWd = { watched: 0, headStall: 0, bodyRefetch: 0, bodyStall: 0 });
+    var reader = b.getReader(), got = 0, refetched = false, ended = false, resumes = 0;
+    var drop = function (rd) { try { rd.cancel().catch(function () {}); } catch (x) {} };
+    var dropRes = function (r) { try { if (r && r.body && r.body.cancel) r.body.cancel().catch(function () {}); } catch (x) {} };
+    // Range resume after a stall halfway. the transport asks for gzip/br and decodes
+    // the body itself, so content-length only counts the bytes we hand out when
+    // the response was not encoded at all; then "bytes=N-" with N = bytes sent
+    // so far continues exactly where the page is. Plain 200 GETs only.
+    var total = /^\d+$/.test(len) ? Number(len) : -1, ce = hv(res, "content-encoding");
+    var etag = raw(res, "etag"), lastMod = raw(res, "last-modified");
+    var canResume = /^GET$/i.test(String(o.method || "GET")) && again && !media && res.status === 200 && total > 0 &&
+        /(^|,)\s*bytes\s*(,|$)/.test(hv(res, "accept-ranges")) && (!ce || ce === "identity");
+    var resume = function (ctl, resolve, reject) {
+        resumes++; st.bodyResume = (st.bodyResume || 0) + 1;
+        var h = o.headers || {}, h2 = {}, o2 = {}, k, from = got;
+        for (k in h) if (!/^(range|if-range)$/i.test(k)) h2[k] = h[k];
+        h2["Range"] = "bytes=" + from + "-";
+        // If-Range needs a strong, quoted etag (an unquoted one, as wikimedia
+        // sends, makes servers ignore the Range); else last-modified.
+        if (/^"[^"]*"$/.test(etag)) h2["If-Range"] = etag; else if (lastMod) h2["If-Range"] = lastMod;
+        for (k in o) o2[k] = o[k];
+        o2.headers = h2;
+        self.__nocTry(u, o2, true).then(function (r2) {
+            if (ended) { dropRes(r2); return; }
+            var cr = /^bytes\s+(\d+)-(\d+)\/(\d+)$/.exec(hv(r2, "content-range")), ce2 = hv(r2, "content-encoding");
+            if (!r2 || r2.status !== 206 || !cr || Number(cr[1]) !== from || Number(cr[3]) !== total || (ce2 && ce2 !== "identity") ||
+                !r2.body || typeof r2.body.getReader !== "function") {
+                dropRes(r2); st.bodyResumeFail = (st.bodyResumeFail || 0) + 1;
+                throw new Error("stalled stream: could not resume at byte " + from);
+            }
+            reader = r2.body.getReader();
+            step(ctl, resolve, reject);
+        }).catch(reject);
+    };
+    var step = function (ctl, resolve, reject) {
+        var fired = false, rd = reader;
+        var timer = setTimeout(function () {
+            fired = true; drop(rd);
+            if (got === 0 && again && !refetched) {
+                refetched = true; st.bodyRefetch++;
+                self.__nocTry(u, o, true).then(function (r2) {
+                    var b2 = r2 && r2.body, l2 = hv(r2, "content-length");
+                    if (ended) { if (b2 && b2.cancel) b2.cancel().catch(function () {}); return; }
+                    if (!b2 || typeof b2.getReader !== "function" || r2.status !== res.status || (len && l2 && l2 !== len)) {
+                        if (b2 && b2.cancel) b2.cancel().catch(function () {});
+                        throw new Error("stalled stream: the retry got a different response");
+                    }
+                    reader = b2.getReader();
+                    step(ctl, resolve, reject);
+                }).catch(reject);
+                return;
+            }
+            st.bodyStall++;
+            if (got > 0 && canResume && resumes < 2 && got < total) return resume(ctl, resolve, reject);
+            reject(new Error("stalled stream: no data for " + gap + "ms"));
+        }, gap);
+        rd.read().then(function (r) {
+            if (fired) return;
+            clearTimeout(timer);
+            if (ended) return resolve();
+            if (r.done) { ended = true; ctl.close(); return resolve(); }
+            var v = r.value;
+            got += (v && (v.byteLength || v.length)) || 0;
+            ctl.enqueue(v); resolve();
+        }, function (e) { if (fired) return; clearTimeout(timer); reject(e); });
+    };
+    var body = new ReadableStream({
+        pull: function (ctl) { return new Promise(function (resolve, reject) { step(ctl, resolve, reject); }); },
+        cancel: function (why) { ended = true; return reader.cancel(why); }
+    });
+    return { body: body, rawHeaders: res.rawHeaders, status: res.status, statusText: res.statusText };
+}
+  __nocRotate(stuck) {
+    if (this.client !== stuck || (this.__nocRotN || 0) >= 6) return;
+    var fresh = null;
+    try {
+        if (this.__nocMakeClient) fresh = this.__nocMakeClient();
+        else if (typeof _TnClient === "function" && typeof _TnClientOptions === "function") {
+            var op = new _TnClientOptions(), self = this;
+            op.user_agent = navigator.userAgent;
+            if (typeof opts !== "undefined" && opts && opts.forEach) opts.forEach(function (x) { self.setopt(op, x); });
+            fresh = new _TnClient(this.wisp, op);
+        }
+    } catch (e) { fresh = null; }
+    if (!fresh) return;
+    this.__nocRotN = (this.__nocRotN || 0) + 1;
+    (this.__nocOld || (this.__nocOld = [])).push(stuck);
+    this.client = fresh;
+    var st = globalThis.__nocWd; if (st) st.rotate = (st.rotate || 0) + 1;
+}
+  __nocFetch(u, o) {
+    var self = this;
+    return self.__nocTry(u, o).then(function (res) { return self.__nocBody(res, u, o); });
+}
   async meta() {
   }
   async request(remote, method, body, headers, signal) {
@@ -1673,7 +1850,7 @@ var EpoxyTransport = class {
         }
         headersObj[key] = value;
       }
-      let res = await (async (u, o) => { for (let i = 0; ; i++) { try { if (this.__nocDead) await this.__nocRevive(); return await this.client.fetch(u, o); } catch (e) { var m = String(e && (e.message || e)); var mux = /MuxTaskEnded|Multiplexor task ended|Http2.*Reset|Reset.*Http2/i.test(m); if (mux) this.__nocDead = true; if (i >= (mux ? 3 : 2) || (typeof ReadableStream === "function" && o.body instanceof ReadableStream) || !(mux || /SendRequest|BrokenPipe|broken pipe|ChannelClosed|IncompleteMessage|connection closed before|connection reset|ConnectionReset|GoAway|GOAWAY|REFUSED_STREAM|tls handshake eof/i.test(m)) || (!/^(GET|HEAD|OPTIONS|PUT|DELETE)$/i.test(String(o.method || "GET")) && !/\(Connect,/.test(m))) throw e; if (mux) await this.__nocRevive(); else await new Promise((r) => setTimeout(r, 50 * (i + 1))); } } })(remote.href, {
+      let res = await this.__nocFetch(remote.href, {
         method,
         body,
         headers: headersObj,

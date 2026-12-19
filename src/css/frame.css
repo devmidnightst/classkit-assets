@@ -1,15 +1,3 @@
-#viewStack {
-    position: fixed;
-    top: 46px;
-    left: var(--sb-w, 0px);
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-}
-
-/* .tab-frame iframes live in a closed shadow root under #viewStack; their
+/* v4: #viewStack position lives in sidebar.css (--sb-w, --v4-top, --v4-bottom).
+   .tab-frame iframes live in a closed shadow root under #viewStack; their
    styles are set in kf2093.js (_frameStyle), not here. */
-
-@media (max-width: 720px) {
-    #viewStack { top: 50px; }
-}

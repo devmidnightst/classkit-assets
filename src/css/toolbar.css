@@ -1,116 +1,118 @@
-/* Browser toolbar: back, forward, reload and the address field. It only shows
-   while a page is open, and it spans the workspace to the right of the sidebar. */
-
+/* v4 browser toolbar + bookmarks bar (reference-style). Visible in browse mode only. */
 #toolbar {
-    display: none;
     position: fixed;
-    top: 0;
-    left: var(--sb-w, 0px);
+    top: var(--v4-tabs-h);
+    left: var(--sb-w);
     right: 0;
-    height: 46px;
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--line);
+    height: var(--v4-tb-h);
+    z-index: 60;
+    display: none;
     align-items: center;
-    gap: 2px;
-    padding: 0 10px;
-    z-index: 50;
+    gap: 8px;
+    padding: 2px 10px;
+    background: var(--bg);
 }
-
-#toolbar.visible { display: flex; }
-
+html[data-v4="browse"] #toolbar { display: flex; }
 .tb-btn {
-    width: 32px;
-    height: 32px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--r-sm, 6px);
-    color: var(--fg-3);
-    background: transparent;
-    transition: background 0.15s var(--ease), color 0.15s var(--ease);
-    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--bg-2);
+    color: var(--bright-text);
+    cursor: pointer;
+    transition: background .2s;
 }
-.tb-btn svg { stroke-width: 1.6; }
-.tb-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--fg); }
-.tb-btn:active { background: rgba(255, 255, 255, 0.1); }
-.tb-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -2px; }
-.tb-btn:disabled { opacity: 0.3; cursor: default; }
-.tb-btn:disabled:hover { background: transparent; color: var(--fg-3); }
-
+.tb-btn:hover { background: var(--bg-3); }
+.tb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tb-btn svg { width: 17px; height: 17px; }
+.tb-btn.active { color: var(--accent); }
+#v4BmToggle svg { transition: transform .2s ease; }
+#v4BmToggle.collapsed svg { transform: rotate(180deg); }
 #navBar {
     flex: 1;
-    height: 32px;
-    margin: 0 6px;
-    background: var(--surface);
-    border-radius: var(--r-sm, 6px);
-    border: 1px solid var(--line-2);
-    padding: 0 12px;
-    color: var(--fg);
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 30px;
-    outline: none;
-    overflow: hidden;
+    min-width: 0;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--bg-2);
+    color: var(--bright-text);
+    font: 400 15px/40px var(--font);
     white-space: nowrap;
-    text-overflow: ellipsis;
-    cursor: text;
-    user-select: text;
-    -webkit-user-select: text;
-    font-family: inherit;
-    transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    overflow: hidden;
+    outline: none;
+    transition: background .2s;
 }
-#navBar:hover { border-color: var(--line-3); }
-#navBar:focus {
-    border-color: rgba(255, 255, 255, 0.32);
-    background: #0f0e14;
-    overflow: auto;
-    text-overflow: clip;
-}
-#navBar:empty::before {
-    content: attr(data-placeholder);
-    color: var(--fg-3);
-    pointer-events: none;
-}
+#navBar:focus { background: var(--bg-3); }
+#navBar:empty::before { content: attr(data-placeholder); color: var(--text-2); opacity: .8; pointer-events: none; }
 
-/* very narrow phones: give the address the room; screen share and fullscreen are desktop actions */
-@media (max-width: 400px) {
-    #btnShareScreen, #btnFullscreen { display: none; }
+.v4-bookmarks {
+    position: fixed;
+    top: calc(var(--v4-tabs-h) + var(--v4-tb-h));
+    left: var(--sb-w);
+    right: 0;
+    height: var(--v4-bm-h);
+    z-index: 59;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    overflow: hidden;
+    background: var(--bg);
+    transition: height .2s ease, opacity .2s ease;
 }
-
-@media (max-width: 720px) {
-    #toolbar { height: 50px; padding: 0 8px 0 54px; }
-    .tb-btn { width: 36px; height: 36px; }
-    .tb-btn svg { width: 16px; height: 16px; }
-    #navBar { height: 36px; line-height: 34px; font-size: 14px; }
+html[data-v4="browse"] .v4-bookmarks { display: flex; }
+html[data-bm="off"] .v4-bookmarks { opacity: 0; pointer-events: none; height: 0; padding: 0; }
+.bookmark {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    max-width: 200px;
+    padding: 2px 13px;
+    border: 0;
+    border-radius: 100px;
+    background: var(--bg-2);
+    color: var(--bright-text);
+    font: 500 13px var(--font);
+    cursor: pointer;
+    transition: background .2s;
 }
+.bookmark:hover { background: var(--bg-3); }
+.bookmark img { width: 18px; height: 18px; border-radius: 4px; }
+.bookmark span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bookmark svg { width: 15px; height: 15px; }
 
-/* Quick settings overlay: a small subset of the Settings page, one column. */
+/* quick settings dialog (opened from the sliders button) */
 .settings-modal.quick {
-    grid-template-columns: 1fr;
+    display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    width: min(480px, calc(100vw - 24px));
+    width: min(440px, calc(100vw - 24px));
     height: auto;
     max-height: calc(100vh - 48px);
-    background: #0d0c11;   /* solid: page text showed through the frosted panel on phones */
+    background: var(--bg-2) !important;
+    border: 1px solid var(--border-4) !important;
+    border-radius: 16px !important;
 }
-.settings-modal.quick .settings-content { padding: 26px 26px 20px; }
+.settings-modal.quick .settings-content { padding: 22px; }
 .qs-all-row { display: flex; justify-content: flex-end; margin-top: 18px; }
 .qs-all { display: inline-flex; align-items: center; gap: 8px; }
-@media (max-width: 720px) {
-    .settings-modal.quick { height: auto; max-height: calc(100vh - 72px); margin-top: 52px; }
+.qs-all svg { width: 14px; height: 14px; }
+.settings-close svg { width: 16px; height: 16px; }
+
+.noc-restore-chip, .noc-restore-chip .nrc-main { white-space: nowrap; }
+body.browsing .noc-restore-chip, html[data-v4="browse"] .noc-restore-chip { display: none; }
+
+@media (max-width: 640px) {
+    #toolbar { gap: 5px; padding: 2px 6px; }
+    .tb-btn { width: 36px; height: 38px; border-radius: 14px; }
+    #navBar { height: 38px; line-height: 38px; padding: 0 12px; font-size: 14px; }
+    #v4Popout, #btnShareScreen, #btnFwd { display: none; }
     .settings-modal.quick .cfg-row { flex-direction: column; align-items: stretch; gap: 10px; }
     .settings-modal.quick .cfg-select, .settings-modal.quick .noc-select { width: 100%; min-width: 0; }
-    .settings-modal.quick .noc-select { display: flex; }
-    .settings-modal.quick .noc-select-trigger { width: 100%; }
-    .settings-modal.quick .settings-content { padding: 22px 16px 16px; }
-}
-
-/* Restore chip: one line always. It is a start-screen offer, so it only shows on
-   home (above the footer links) and steps aside while a page is open, where it
-   would cover the page's own controls. It comes back when the user goes home. */
-.noc-restore-chip, .noc-restore-chip .nrc-main { white-space: nowrap; }
-body.browsing .noc-restore-chip { display: none; }
-@media (max-width: 720px) {
-    .noc-restore-chip { bottom: 52px; max-width: calc(100vw - 16px); }
-    html.noc-note-on body .noc-restore-chip { bottom: calc(var(--noc-note-h, 0px) + 52px) !important; }
 }

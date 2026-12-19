@@ -6,12 +6,10 @@
     align-items: center;
     gap: 2px;
     z-index: 20;
-    background: rgba(14, 11, 22, 0.94);
-    padding: 4px;
-    border-radius: var(--r-sm, 6px);
-    
-    
-    border: 1px solid var(--line);
+    background: var(--bg-2);
+    padding: 5px;
+    border-radius: 20px;
+    border: 1px solid var(--border-3);
     transform: translate(-50%, 18px);
     opacity: 0;
     transition: opacity 0.32s var(--ease), transform 0.32s var(--ease), background 0.3s var(--ease);
@@ -36,33 +34,33 @@ body.browsing #dock {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--r-sm, 6px);
-    color: var(--fg-3);
+    border-radius: 15px;
+    color: var(--text-2);
     transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
     text-decoration: none;
 }
 
 .dock-btn:hover {
-    background: rgba(190, 170, 240, 0.08);
-    color: var(--fg);
+    background: var(--bg-3);
+    color: var(--bright-text);
     transform: translateY(-1px);
 }
 
 .dock-btn:active { transform: translateY(0); }
 
 .dock-btn.active {
-    background: rgba(var(--glow), 0.14);
+    background: var(--accent-glow);
     color: var(--accent);
 }
 
 .dock-btn svg { width: 16px; height: 16px; stroke-width: 1.5; }
-.dock-btn:focus-visible { outline: 2px solid rgba(179, 148, 255, 0.55); outline-offset: 1px; }
-#dock:hover { background: rgba(14, 11, 22, 0.72); }
+.dock-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
 
 .dock-toggle {
     position: relative;
     border: none;
-    background: rgba(255, 255, 255, 0.04);
+    background: none;
     cursor: pointer;
 }
 .dock-toggle.has-active::after {
@@ -73,11 +71,11 @@ body.browsing #dock {
     width: 5px;
     height: 5px;
     background: var(--accent);
-    border-radius: 0;
+    border-radius: 50%;
 }
 .dock-toggle.open {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--fg);
+    background: var(--bg-4);
+    color: var(--bright-text);
 }
 .dock-toggle.open svg { transform: rotate(45deg); }
 .dock-toggle svg {
@@ -92,15 +90,14 @@ body.browsing #dock {
     display: flex;
     gap: 2px;
     padding: 5px;
-    background: rgba(10, 9, 13, 0.92);
-    border: 1px solid var(--line-2);
-    border-radius: var(--r-md, 10px);
-    
+    background: var(--bg-2);
+    border: 1px solid var(--border-3);
+    border-radius: 20px;
     z-index: 25;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.18s var(--ease), transform 0.2s var(--ease);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.665);
 }
 .dock-popover.open {
     pointer-events: auto;
@@ -117,13 +114,13 @@ body.browsing #dock {
         bottom: 14px;
         padding: 6px;
         gap: 4px;
-        border-radius: var(--r-sm, 6px);
+        border-radius: 20px;
         max-width: calc(100vw - 24px);
     }
     .dock-btn {
         width: 40px;
         height: 40px;
-        border-radius: var(--r-sm, 6px);
+        border-radius: 15px;
     }
     .dock-btn svg { width: 18px; height: 18px; }
     .dock-popover { max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; bottom: 76px; }

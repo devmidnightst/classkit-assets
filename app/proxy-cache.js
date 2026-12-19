@@ -44,6 +44,23 @@
         return rwP;
     }
 
+    // A store job reads the response body. When the frame that asked for it
+    // unloads mid-load the body never ends, the job never settles, and the
+    // waitUntil holds this worker "busy" for Chrome's 5 minute event limit, so a
+    // newer worker (an update, or the std engine after a switch) waits that long.
+    // Cap every job, and let "nocturne-release" (from a page whose worker is
+    // waiting behind this one) end them all at once.
+    var HOLD_MAX_MS = 60000;
+    var holds = [];
+    function bounded(p) {
+        var done;
+        var cap = new Promise(function (res) { done = res; holds.push(res); setTimeout(res, HOLD_MAX_MS); });
+        return Promise.race([Promise.resolve(p).catch(function () {}), cap]).then(function () {
+            var i = holds.indexOf(done); if (i !== -1) holds.splice(i, 1);
+        });
+    }
+    g.__nocReleaseHolds = function () { var h = holds; holds = []; h.forEach(function (f) { try { f(); } catch (e) {} }); };
+
     function savePrefs() {
         var body = JSON.stringify({ adblock: g.__nocAdblock !== false, cache: !!g.__nocCache });
         return caches.open(PREFS).then(function (c) {
@@ -72,6 +89,8 @@
         } else if (data.type === "nocturne-proxy-cache-clear") {
             storeP = null; rwP = null;
             work = Promise.all([caches.delete(STORE), caches.delete(RW_STORE)]);
+        } else if (data.type === "nocturne-release") {
+            g.__nocReleaseHolds();
         } else if (data.type === "nocturne-proxy-cache-stats") {
             try { event.source && event.source.postMessage({ type: "nocturne-proxy-cache-stats", stats: stats, on: !!g.__nocCache }); } catch (e) {}
         }
@@ -96,6 +115,7 @@
     // Seconds this response may be reused, or 0 when it should not be stored.
     // For rewritten files (rw) a response that may not be reused fresh but has a
     // validator is still stored, with lifetime -1 (= revalidate before use).
+    var SAFE_VARY = /^(?:accept-encoding|origin|user-agent|accept-language|sec-ch-ua(?:-[a-z-]+)?)$/;
     function lifetime(res, rw) {
         if (res.status !== 200 || res.type === "opaque" || res.type === "error") return 0;
         var h = res.headers;
@@ -105,7 +125,11 @@
         // encoding (cookies, language, user agent...) could hand one
         // representation to a request that wanted another (bugs.md L4).
         var vary = (h.get("vary") || "").toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean);
-        for (var vi = 0; vi < vary.length; vi++) if (vary[vi] !== "accept-encoding" && vary[vi] !== "origin") return 0;
+        // user-agent / client hints / language are safe: the transport sends the
+        // same UA + hints on every request and the cache is per browser, so one
+        // visitor never asks for another representation. Wikipedia (and most of
+        // mediawiki) sends "Vary: User-Agent", which kept all of it uncached.
+        for (var vi = 0; vi < vary.length; vi++) if (!SAFE_VARY.test(vary[vi])) return 0;
         var validator = !!(h.get("etag") || h.get("last-modified"));
         if (rw) {
             if (/no-cache/.test(cc)) return validator ? -1 : 0;
@@ -226,7 +250,7 @@
         return {
             request: { url: req.url, referrer: req.referrer, destination: req.destination, mode: req.mode, method: req.method, body: null, cache: req.cache, headers: headers },
             clientId: event.clientId, resultingClientId: event.resultingClientId,
-            waitUntil: function (p) { try { event.waitUntil(p); } catch (e) {} }
+            waitUntil: function (p) { try { event.waitUntil(bounded(p)); } catch (e) {} }
         };
     }
 
@@ -244,7 +268,7 @@
                         fresh.set("x-nc-exp", String(ttl > 0 ? Date.now() + ttl * 1000 : 0));
                         var keep = hit.clone();
                         var job = keep.arrayBuffer().then(function (b) { return cache.put(k.key, new Response(b, { status: 200, statusText: keep.statusText || "OK", headers: fresh })); }).catch(function () {});
-                        try { event.waitUntil(job); } catch (e) {}
+                        try { event.waitUntil(bounded(job)); } catch (e) {}
                         return replayRw(hit, k.prefix);
                     }
                     stats.rwMiss++;
@@ -252,7 +276,7 @@
                     try { life = lifetime(res, true); } catch (e) {}
                     if (life) {
                         var job2 = storeRw(cache, k.key, res, life, k.prefix);
-                        try { event.waitUntil(job2); } catch (e) {}
+                        try { event.waitUntil(bounded(job2)); } catch (e) {}
                     } else if (hit) cache.delete(k.key);
                     return res;
                 });
@@ -278,7 +302,7 @@
                         try { ttl = lifetime(res, false); } catch (e) {}
                         if (ttl > 0) {
                             var job = store(cache, k.key, res, ttl);
-                            try { event.waitUntil(job); } catch (e) {}
+                            try { event.waitUntil(bounded(job)); } catch (e) {}
                         }
                         return res;
                     });

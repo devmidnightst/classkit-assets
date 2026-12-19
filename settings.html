@@ -1,218 +1,306 @@
-<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060509"><title>Nocturne - Settings</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0a14'/><circle cx='16' cy='16' r='9' fill='%23c9c1ff'/><circle cx='21' cy='14' r='8' fill='%230b0a14'/></svg>"><link rel="preload" href="/src/css/global.css?v=mxnb5eg2" as="style"><link rel="preload" href="/src/css/dock.css?v=mvjxy2u7" as="style"><link rel="preload" href="/src/css/nocturne-select.css?v=mxnb5eg5" as="style"><link rel="preload" href="/src/css/settings-page.css?v=mxnb5eg6" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mviye9nj" as="style"><link rel="preload" href="/src/css/island.css?v=mxnb5eg4" as="style"><link rel="preload" href="/src/js/ph4529.js?v=17ee1fbb91f4" as="script"><link rel="preload" href="/src/js/pq6152.js?v=f91f710bd50d" as="script"><link rel="modulepreload" href="/src/js/mp4275.js"><link rel="preload" href="/src/js/lr2815.js?v=39b287cafb88" as="script"><link rel="preload" href="/src/js/qt3674.js?v=df4c806f406a" as="script"><link rel="preload" href="/src/js/wz6714.js?v=48dd25062040" as="script"><link rel="preload" href="/src/js/ie7331.js?v=562ab74f11c8" as="script"><link rel="preload" href="/src/js/nk1873.js?v=938d72d45a79" as="script"><link rel="preload" href="/src/js/gd4170.js?v=271336997329" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-uzQ12iu6.js"></script></head><body class="sp-page">
+<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><title>Nocturne - Settings</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23000000'/><circle cx='16' cy='16' r='9' fill='%23a855f7'/><circle cx='21' cy='14' r='8' fill='%23000000'/></svg>"><link rel="preload" href="/src/css/global.css?v=mxseb8tf" as="style"><link rel="preload" href="/src/css/dock.css?v=mxsdomtm" as="style"><link rel="preload" href="/src/css/nocturne-select.css?v=mxsdo88d" as="style"><link rel="preload" href="/src/css/settings-page.css?v=mxs9uzos" as="style"><link rel="preload" href="/src/css/nocturne-glide.css?v=mxsdo88d" as="style"><link rel="preload" href="/src/css/island.css?v=mxsdref7" as="style"><link rel="preload" href="/src/js/ph4529.js?v=fec9595955c2" as="script"><link rel="preload" href="/src/js/pq6152.js?v=7ef1e30cadc6" as="script"><link rel="modulepreload" href="/src/js/mp4275.js"><link rel="preload" href="/src/js/lr2815.js?v=39b287cafb88" as="script"><link rel="preload" href="/src/js/qt3674.js?v=df4c806f406a" as="script"><link rel="preload" href="/src/js/wz6714.js?v=0c8baa2fafaa" as="script"><link rel="preload" href="/src/js/ie7331.js?v=562ab74f11c8" as="script"><link rel="preload" href="/src/js/nk1873.js?v=b9cbac7e31ac" as="script"><link rel="preload" href="/src/js/gd4170.js?v=271336997329" as="script"><link rel="preload" href="/src/js/email-nudge.js?v=1" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-mx3U4i9d.js"></script></head><body class="sp-page">
 
 <canvas id="bgCanvas" class="visible"></canvas>
 
 <div class="st-scroll" id="stScroll">
-    <div class="st-topbar" id="stTopbar">
-        <div class="st-topbar-inner">
-            <div class="st-crumb"><span class="st-crumb-root">Settings</span><span class="st-crumb-sep" aria-hidden="true">/</span><span class="st-crumb-cur" id="stCrumb">General</span></div>
-            <label class="st-search">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="stSearch" placeholder="Search settings" spellcheck="false" autocomplete="off" aria-label="Search settings">
-                <kbd class="st-kbd" aria-hidden="true">/</kbd>
-            </label>
-        </div>
-        <div class="st-progress" aria-hidden="true"><i id="stProgress"></i></div>
-    </div>
-
-    <div class="st-layout">
-        <nav class="st-nav" id="stNav" aria-label="Settings sections">
-            <div class="st-nav-list" data-glide-skip>
-                <a class="st-nav-link active" href="#st-general" data-target="st-general"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V7l-9-5z"/></svg><span>General</span></a>
-                <a class="st-nav-link" href="#st-appearance" data-target="st-appearance"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span>Appearance</span></a>
-                <a class="st-nav-link" href="#st-search" data-target="st-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></a>
-                <a class="st-nav-link" href="#st-cover" data-target="st-cover"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18"/></svg><span>Tab cover</span></a>
-                <a class="st-nav-link" href="#st-data" data-target="st-data"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg><span>Data</span></a>
-                <span class="st-nav-ind" id="stNavInd" aria-hidden="true"></span>
-            </div>
+<div class="settings-container">
+    <aside class="settings-sidebar">
+        <h2 class="sidebar-title">Settings</h2>
+        <nav class="sidebar-nav st-nav-list" id="stNav" aria-label="Settings sections" data-glide-skip>
+            <a class="nav-item st-nav-link active" href="#appearance" data-target="appearance"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>Appearance</a>
+            <a class="nav-item st-nav-link" href="#cloaking" data-target="cloaking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>Privacy</a>
+            <a class="nav-item st-nav-link" href="#ads" data-target="ads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 16l2.5-7 2.5 7"/><path d="M6.9 13.5h3.2"/><path d="M17.5 9v7"/><circle cx="15.6" cy="14" r="1.9"/></svg>Ads</a>
+            <a class="nav-item st-nav-link" href="#advanced" data-target="advanced"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Advanced</a>
+            <a class="nav-item st-nav-link" href="#information" data-target="information"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Information</a>
         </nav>
+        <label class="st-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="stSearch" placeholder="Search settings" spellcheck="false" autocomplete="off" aria-label="Search settings">
+            <kbd class="st-kbd" aria-hidden="true">/</kbd>
+        </label>
+    </aside>
 
-        <main class="st-main" id="stMain">
-            <header class="st-head">
-                <h1 class="st-title">Settings</h1>
-                <p class="st-sub">Proxy, appearance, search, tab cover and data. Changes save on their own.</p>
-            </header>
+    <main class="settings-content" id="stMain">
 
-            <section class="st-section" id="st-general" data-title="General" aria-labelledby="st-general-h">
-                <header class="st-section-head">
-                    <h2 class="st-section-title" id="st-general-h">General</h2>
-                    <p class="st-section-desc">Ad blocking and how Nocturne reaches the web.</p>
-                </header>
-                <div class="st-group">
-                    <div class="st-row" data-keys="adblock ads blocker">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Block ads</div>
-                            <div class="st-row-desc">Blocks ads, trackers and pop-ups on proxied pages using the same filter lists as uBlock Origin. Turn it off if a site will not load.</div>
-                        </div>
-                        <div class="st-row-control"><label class="toggle"><input type="checkbox" id="adblockToggle" aria-label="Block ads" checked><span class="track"></span></label></div>
-                    </div>
-                    <div class="st-row" data-keys="cache speed site files images fonts faster">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Keep site files</div>
-                            <div class="st-row-desc">Saves images, fonts and already-prepared scripts from proxied sites on this device so repeat visits load faster. Turn it off if a site shows old pictures or acts strangely.</div>
-                        </div>
-                        <div class="st-row-control"><label class="toggle"><input type="checkbox" id="proxyCacheToggle" aria-label="Keep site files" checked><span class="track"></span></label></div>
-                    </div>
-                    <div class="st-row" data-keys="routing tunnel server network">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Routing</div>
-                            <div class="st-row-desc">Traffic goes over Wisp through Server 1 and Server 2.</div>
-                        </div>
-                        <div class="st-row-control"><span class="st-value on">Always on</span></div>
-                    </div>
-                    <div class="st-row" data-keys="api host backend server">
-                        <div class="st-row-text">
-                            <div class="st-row-name">API host</div>
-                            <div class="st-row-desc">The server this page talks to. Picked automatically.</div>
-                        </div>
-                        <div class="st-row-control"><span class="st-value">This server</span></div>
-                    </div>
-                    <div class="st-row" data-keys="custom proxy server wisp tunnel">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Custom proxy server</div>
-                            <div class="st-row-desc">Override the auto-selected tunnel. Leave blank to use the fastest available. Format: wss://host/wisp/</div>
-                        </div>
-                        <div class="st-row-control"><input type="url" id="customWispInput" class="select" placeholder="wss://…/wisp/" autocomplete="off" spellcheck="false" aria-label="Custom proxy server"></div>
-                    </div>
-                    <div class="st-row" data-keys="debug overlay diagnostics engine">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Debug overlay</div>
-                            <div class="st-row-desc">Show live engine diagnostics on screen.</div>
-                        </div>
-                        <div class="st-row-control"><label class="toggle"><input type="checkbox" id="debugToggle" aria-label="Debug overlay"><span class="track"></span></label></div>
-                    </div>
-                </div>
-            </section>
-            <section class="st-section" id="st-appearance" data-title="Appearance" aria-labelledby="st-appearance-h">
-                <header class="st-section-head">
-                    <h2 class="st-section-title" id="st-appearance-h">Appearance</h2>
-                    <p class="st-section-desc">The starfall background and the accent color used across Nocturne.</p>
-                </header>
-                <div class="st-group">
-                    <div class="st-row" data-keys="starfall star rain stars light pillar background animation performance">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Starfall</div>
-                            <div class="st-row-desc">Gentle star rain: full, reduced, a still glow, or off. Changing it reloads the page.</div>
-                        </div>
-                        <div class="st-row-control"><select id="pillarMode" class="select" aria-label="Starfall">
-                                <option value="full">Full</option>
-                                <option value="reduced">Reduced</option>
-                                <option value="mesh">Still glow</option>
-                                <option value="off">Off</option>
-                            </select>
-                            <input type="checkbox" id="fxToggle" hidden></div>
-                    </div>
-                    <div class="st-row" data-keys="background palette theme backdrop aurora nebula">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Background palette</div>
-                            <div class="st-row-desc">Choose a backdrop. Off saves the most CPU.</div>
-                        </div>
-                        <div class="st-row-control"><select id="bgThemeSelect" class="select" aria-label="Background palette"></select></div>
-                    </div>
-                    <div class="st-row" data-keys="performance perf low medium high animation speed">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Performance</div>
-                            <div class="st-row-desc">Low disables animations and every background effect for low-power devices. Medium drops the heaviest effects but keeps normal motion. High keeps everything on.</div>
-                        </div>
-                        <div class="st-row-control"><select id="perfSelect" class="select" aria-label="Performance"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
-                    </div>
-                    <div class="st-row" data-keys="accent color theme">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Accent color</div>
-                            <div class="st-row-desc">Tints the wordmark, borders, and focus rings.</div>
-                        </div>
-                        <div class="st-row-control"><div class="swatch-row">
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#a898e8" style="background:#a898e8" title="Lavender (default)" aria-label="Lavender"></button>
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#82d0a4" style="background:#82d0a4" title="Mint" aria-label="Mint"></button>
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#d8b16a" style="background:#d8b16a" title="Amber" aria-label="Amber"></button>
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#d08282" style="background:#d08282" title="Coral" aria-label="Coral"></button>
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#88b8e0" style="background:#88b8e0" title="Sky" aria-label="Sky"></button>
-                                <button class="swatch" type="button" aria-pressed="false" data-color="#c188e0" style="background:#c188e0" title="Orchid" aria-label="Orchid"></button>
-                                <input type="color" id="accentPicker" class="color-picker" title="Custom" aria-label="Custom accent color">
-                            </div></div>
-                    </div>
-                </div>
-            </section>
-            <section class="st-section" id="st-search" data-title="Search" aria-labelledby="st-search-h">
-                <header class="st-section-head">
-                    <h2 class="st-section-title" id="st-search-h">Search</h2>
-                    <p class="st-section-desc">What the home search bar uses.</p>
-                </header>
-                <div class="st-group">
-                    <div class="st-row" data-keys="search engine google duckduckgo bing">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Search engine</div>
-                            <div class="st-row-desc">Default engine for the home search bar.</div>
-                        </div>
-                        <div class="st-row-control"><select id="engineSelect" class="select" aria-label="Search engine"></select></div>
-                    </div>
-                </div>
-            </section>
-            <section class="st-section" id="st-cover" data-title="Tab cover" aria-labelledby="st-cover-h">
-                <header class="st-section-head">
-                    <h2 class="st-section-title" id="st-cover-h">Tab cover</h2>
-                    <p class="st-section-desc">Change how the tab looks, or move Nocturne into a decoy tab.</p>
-                </header>
-                <div class="st-group">
-                    <div class="st-row" data-keys="tab disguise cloak title icon">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Tab disguise</div>
-                            <div class="st-row-desc">Change the tab's title and icon.</div>
-                        </div>
-                        <div class="st-row-control"><select id="cloakSelect" class="select" aria-label="Tab disguise"></select></div>
-                    </div>
-                    <div class="st-row" data-keys="about blank cover decoy">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Open cover tab now</div>
-                            <div class="st-row-desc">Move Nocturne into a decoy tab and redirect this one.</div>
-                        </div>
-                        <div class="st-row-control"><button class="btn" id="aboutBlankBtn" type="button">Open</button></div>
-                    </div>
-                    <div class="st-row" data-keys="auto about blank cover decoy">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Auto cover tab</div>
-                            <div class="st-row-desc">On your next interaction, move Nocturne into a decoy tab and redirect this one.</div>
-                        </div>
-                        <div class="st-row-control"><label class="toggle"><input type="checkbox" id="autoAbToggle" aria-label="Auto cover tab"><span class="track"></span></label></div>
-                    </div>
-                </div>
-            </section>
-            <section class="st-section st-section-danger" id="st-data" data-title="Data" aria-labelledby="st-data-h">
-                <header class="st-section-head">
-                    <h2 class="st-section-title" id="st-data-h">Data</h2>
-                    <p class="st-section-desc">Everything here is stored on this device.</p>
-                </header>
-                <div class="st-group">
-                    <div class="st-row" data-keys="reset engine stuck recovery">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Reset engine</div>
-                            <div class="st-row-desc">Clears the active session state and reloads the page. Use it if something gets stuck.</div>
-                        </div>
-                        <div class="st-row-control"><button class="btn" id="resetEngineBtn" type="button">Reset engine</button></div>
-                    </div>
-                    <div class="st-row" data-keys="clear reset data delete">
-                        <div class="st-row-text">
-                            <div class="st-row-name">Clear data</div>
-                            <div class="st-row-desc">Resets every setting on this page to its default and reloads. Saved tabs and bookmarks stay, and you stay signed in.</div>
-                        </div>
-                        <div class="st-row-control"><button class="btn danger" id="resetAllBtn" type="button">Clear</button></div>
-                    </div>
-                </div>
-            </section>
+        <section class="settings-section st-section" id="appearance" data-title="Appearance" aria-labelledby="appearance-h">
+            <h1 class="section-header" id="appearance-h">Appearance</h1>
 
-            <div class="st-empty" id="stEmpty" hidden>No settings match &ldquo;<span id="stEmptyQ"></span>&rdquo;.</div>
+            <div class="setting-card st-row st-col" data-keys="theme colors color scheme light dark ocean lavendar lavender midnight forest sunset crimson monochrome catppuccin macchiato mocha latte blood blossom">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Theme</h3>
+                    <p class="st-row-desc">Customize the colors on the site.</p>
+                </div>
+                <hr class="st-hr">
+                <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Theme">
+                    <button type="button" class="theme-card" data-theme-key="default" role="radio" aria-checked="false"><span class="theme-preview" style="background:#000000"><span class="preview-text" style="color:#a855f7">Aa</span></span><span class="theme-name">Default</span></button>
+                    <button type="button" class="theme-card" data-theme-key="light" role="radio" aria-checked="false"><span class="theme-preview" style="background:#ffffff"><span class="preview-text" style="color:#9333ea">Aa</span></span><span class="theme-name">Light</span></button>
+                    <button type="button" class="theme-card" data-theme-key="ocean" role="radio" aria-checked="false"><span class="theme-preview" style="background:#0a1628"><span class="preview-text" style="color:#00d4ff">Aa</span></span><span class="theme-name">Ocean</span></button>
+                    <button type="button" class="theme-card" data-theme-key="lavendar" role="radio" aria-checked="false"><span class="theme-preview" style="background:#120a1a"><span class="preview-text" style="color:#a855f7">Aa</span></span><span class="theme-name">Lavendar</span></button>
+                    <button type="button" class="theme-card" data-theme-key="midnight" role="radio" aria-checked="false"><span class="theme-preview" style="background:#0a0a14"><span class="preview-text" style="color:#6b7eff">Aa</span></span><span class="theme-name">Midnight</span></button>
+                    <button type="button" class="theme-card" data-theme-key="forest" role="radio" aria-checked="false"><span class="theme-preview" style="background:#0f1a0f"><span class="preview-text" style="color:#4eff7a">Aa</span></span><span class="theme-name">Forest</span></button>
+                    <button type="button" class="theme-card" data-theme-key="sunset" role="radio" aria-checked="false"><span class="theme-preview" style="background:#1a0f0a"><span class="preview-text" style="color:#ff7b3d">Aa</span></span><span class="theme-name">Sunset</span></button>
+                    <button type="button" class="theme-card" data-theme-key="crimson" role="radio" aria-checked="false"><span class="theme-preview" style="background:#1a0a0a"><span class="preview-text" style="color:#ef4444">Aa</span></span><span class="theme-name">Crimson</span></button>
+                    <button type="button" class="theme-card" data-theme-key="monochrome" role="radio" aria-checked="false"><span class="theme-preview" style="background:#000000"><span class="preview-text" style="color:#afafaf">Aa</span></span><span class="theme-name">Monochrome</span></button>
+                    <button type="button" class="theme-card" data-theme-key="catppuccinmacchiato" role="radio" aria-checked="false"><span class="theme-preview" style="background:#24273a"><span class="preview-text" style="color:#f5bde6">Aa</span></span><span class="theme-name">C.Macchiato</span></button>
+                    <button type="button" class="theme-card" data-theme-key="catppuccinmocha" role="radio" aria-checked="false"><span class="theme-preview" style="background:#1e1e2e"><span class="preview-text" style="color:#f5c2e7">Aa</span></span><span class="theme-name">C.Mocha</span></button>
+                    <button type="button" class="theme-card" data-theme-key="catppuccinlatte" role="radio" aria-checked="false"><span class="theme-preview" style="background:#eff1f5"><span class="preview-text" style="color:#ea76cb">Aa</span></span><span class="theme-name">C.Latte</span></button>
+                    <button type="button" class="theme-card" data-theme-key="blood" role="radio" aria-checked="false"><span class="theme-preview" style="background:#000000"><span class="preview-text" style="color:#ff0000">Aa</span></span><span class="theme-name">Blood</span></button>
+                    <button type="button" class="theme-card" data-theme-key="blossom" role="radio" aria-checked="false"><span class="theme-preview" style="background:#0d080b"><span class="preview-text" style="color:#e87fa8">Aa</span></span><span class="theme-name">Blossom</span></button>
+                </div>
+            </div>
 
-            <footer class="st-foot">
-                <span class="st-foot-name">nocturne</span>
-                <nav class="st-foot-links" aria-label="Legal">
-                    <a href="/legal.html">Legal</a>
-                    <a href="/privacy.html">Privacy</a>
-                    <a href="https://discord.gg/eep35ceZus" target="_blank" rel="noopener noreferrer">Discord</a>
-                </nav>
-            </footer>
-        </main>
-    </div>
+            <div class="setting-card st-row" data-keys="accent color custom tint">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Custom accent</h3>
+                    <p class="st-row-desc">Swap the theme's accent for your own color. Picking a theme above goes back to its own accent.</p>
+                </div>
+                <div class="st-row-control"><div class="swatch-row">
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#a855f7" style="background:#a855f7" title="Purple" aria-label="Purple"></button>
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#4eff7a" style="background:#4eff7a" title="Mint" aria-label="Mint"></button>
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#ff7b3d" style="background:#ff7b3d" title="Orange" aria-label="Orange"></button>
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#ef4444" style="background:#ef4444" title="Red" aria-label="Red"></button>
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#00d4ff" style="background:#00d4ff" title="Sky" aria-label="Sky"></button>
+                        <button class="swatch" type="button" aria-pressed="false" data-color="#e87fa8" style="background:#e87fa8" title="Pink" aria-label="Pink"></button>
+                        <input type="color" id="accentPicker" class="color-picker" title="Custom" aria-label="Custom accent color">
+                        <button class="st-btn st-btn-sm" id="stAccentReset" type="button">Theme color</button>
+                    </div></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="starfall star rain stars light pillar background animation performance">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Starfall</h3>
+                    <p class="st-row-desc">Gentle star rain: full, reduced, a still glow, or off. Changing it reloads the page.</p>
+                </div>
+                <div class="st-row-control"><select id="pillarMode" class="select" aria-label="Starfall">
+                        <option value="full">Full</option>
+                        <option value="reduced">Reduced</option>
+                        <option value="mesh">Still glow</option>
+                        <option value="off">Off</option>
+                    </select>
+                    <input type="checkbox" id="fxToggle" hidden></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="background palette backdrop aurora nebula">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Background</h3>
+                    <p class="st-row-desc">An animated backdrop behind the home page. Off saves the most CPU.</p>
+                </div>
+                <div class="st-row-control"><select id="bgThemeSelect" class="select" aria-label="Background"></select></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="performance perf low medium high animation speed lag">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Performance</h3>
+                    <p class="st-row-desc">Low turns off animations and every background effect for slower devices. Medium drops the heaviest effects. High keeps everything on.</p>
+                </div>
+                <div class="st-row-control"><select id="perfSelect" class="select" aria-label="Performance"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+            </div>
+        </section>
+
+        <section class="settings-section st-section" id="cloaking" data-title="Privacy" aria-labelledby="cloaking-h">
+            <h1 class="section-header" id="cloaking-h">Cloaking and Privacy</h1>
+
+            <div class="setting-card st-row st-col" data-keys="tab disguise cloak title icon coursera">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Tab Cloak</h3>
+                    <p class="st-row-desc">Change how your tab looks in your history, to your teachers, and more.</p>
+                </div>
+                <hr class="st-hr">
+                <div class="setting-options" id="cloakPills" role="radiogroup" aria-label="Tab cloak"></div>
+                <select id="cloakSelect" class="select" aria-label="Tab cloak" data-noc-skip hidden></select>
+            </div>
+
+            <div class="setting-card st-row" data-keys="about blank cover decoy open now">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Open in about:blank</h3>
+                    <p class="st-row-desc">Move Nocturne into an about:blank tab and send this one to Google.</p>
+                </div>
+                <div class="st-row-control"><button class="st-btn" id="aboutBlankBtn" type="button">Open now</button></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="auto about blank cover decoy cloaking">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Auto Cloaking</h3>
+                    <p class="st-row-desc">On your next click, automatically move Nocturne into an about:blank tab.</p>
+                </div>
+                <div class="st-row-control"><label class="toggle"><input type="checkbox" id="autoAbToggle" aria-label="Auto cloaking"><span class="track"></span></label></div>
+            </div>
+        </section>
+
+        <section class="settings-section st-section" id="ads" data-title="Ads" aria-labelledby="ads-h">
+            <h1 class="section-header" id="ads-h">Advertisements</h1>
+
+            <div class="setting-card st-row" data-keys="adblock ads blocker ublock trackers">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Block ads on sites</h3>
+                    <p class="st-row-desc">Blocks ads, trackers and pop-ups on the sites you open, with the same filter lists as uBlock Origin. Turn it off if a site will not load.</p>
+                </div>
+                <div class="st-row-control"><label class="toggle"><input type="checkbox" id="adblockToggle" aria-label="Block ads on sites" checked><span class="track"></span></label></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="ads nocturne support supporter popunder free">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Nocturne's ads</h3>
+                    <p class="st-row-desc">Nocturne runs on ad revenue, so please keep your ad blocker off for it. Games, the AI page and the code editor never get pop-unders, and <strong>supporters never see ads</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section st-section" id="advanced" data-title="Advanced" aria-labelledby="advanced-h">
+            <h1 class="section-header" id="advanced-h">Advanced</h1>
+
+            <div class="setting-card st-row st-col" data-keys="engine transport experimental standard backup legacy proxy">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Engine</h3>
+                    <p class="st-row-desc">How Nocturne loads sites. Switch anytime if a site does not work.</p>
+                </div>
+                <hr class="st-hr">
+                <div class="engine-grid">
+                    <div class="engine-opt" data-engine="exp">
+                        <span class="title">Experimental <span class="engine-tag">Default</span></span>
+                        <span class="desc">Works with the most sites and web apps, like Spotify and Discord.</span>
+                        <div class="engine-foot" data-foot="exp"></div>
+                    </div>
+                    <div class="engine-opt" data-engine="std">
+                        <span class="title">Standard</span>
+                        <span class="desc">Lighter engine. Try it if a site is slow or does not load on Experimental.</span>
+                        <div class="engine-foot" data-foot="std"></div>
+                    </div>
+                    <div class="engine-opt" data-engine="alt">
+                        <span class="title">Backup</span>
+                        <span class="desc">Third engine. Tabs switch to it on their own when a page fails to load.</span>
+                        <div class="engine-foot" data-foot="alt"></div>
+                    </div>
+                </div>
+                <div class="engine-confirm" id="engineConfirm">
+                    <div class="engine-confirm-text" id="engineConfirmText"></div>
+                    <div class="engine-confirm-row">
+                        <button type="button" class="st-btn" id="engineCancel">Cancel</button>
+                        <button type="button" class="st-btn st-btn-accent" id="engineGo">Switch &amp; reload</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="search engine google duckduckgo bing brave startpage">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Search engine</h3>
+                    <p class="st-row-desc">What the search bar uses.</p>
+                </div>
+                <div class="st-row-control"><select id="engineSelect" class="select" aria-label="Search engine"></select></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="custom proxy server wisp tunnel">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Custom proxy server</h3>
+                    <p class="st-row-desc">Override the auto-picked tunnel. Leave blank to use the fastest one. Format: wss://host/wisp/</p>
+                </div>
+                <div class="st-row-control"><input type="url" id="customWispInput" class="st-input" placeholder="wss://…/wisp/" autocomplete="off" spellcheck="false" aria-label="Custom proxy server"></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="routing tunnel server network wisp">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Routing</h3>
+                    <p class="st-row-desc">Traffic goes over Wisp through Server 1 and Server 2.</p>
+                </div>
+                <div class="st-row-control"><span class="st-value on">Always on</span></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="api host backend server">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">API host</h3>
+                    <p class="st-row-desc">The server this page talks to. Picked automatically.</p>
+                </div>
+                <div class="st-row-control"><span class="st-value">This server</span></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="cache speed site files images fonts faster">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Keep site files</h3>
+                    <p class="st-row-desc">Saves images, fonts and prepared scripts from sites on this device so repeat visits load faster. Turn it off if a site shows old pictures or acts strangely.</p>
+                </div>
+                <div class="st-row-control"><label class="toggle"><input type="checkbox" id="proxyCacheToggle" aria-label="Keep site files" checked><span class="track"></span></label></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="debug overlay diagnostics engine">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Debug overlay</h3>
+                    <p class="st-row-desc">Show live engine diagnostics on screen.</p>
+                </div>
+                <div class="st-row-control"><label class="toggle"><input type="checkbox" id="debugToggle" aria-label="Debug overlay"><span class="track"></span></label></div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="reset engine stuck recovery">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Reset engine</h3>
+                    <p class="st-row-desc">Clears the active session state and reloads. Use it if something gets stuck.</p>
+                </div>
+                <div class="st-row-control"><button class="st-btn" id="resetEngineBtn" type="button">Reset engine</button></div>
+            </div>
+
+            <div class="setting-card st-row st-danger" data-keys="clear reset data delete defaults">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Clear data</h3>
+                    <p class="st-row-desc">Resets every setting on this page to its default and reloads. Saved tabs and bookmarks stay, and you stay signed in.</p>
+                </div>
+                <div class="st-row-control"><button class="st-btn st-btn-danger" id="resetAllBtn" type="button">Clear</button></div>
+            </div>
+        </section>
+
+        <section class="settings-section st-section" id="information" data-title="Information" aria-labelledby="information-h">
+            <h1 class="section-header" id="information-h">Information</h1>
+
+            <div class="setting-card st-row st-col" data-keys="credits builder team game library">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Credits</h3>
+                    <p class="st-row-desc">Thank you to everyone who helped build Nocturne!</p>
+                </div>
+                <div class="st-credits">
+                    <h4 class="st-credits-h">Core Team</h4>
+                    <div class="st-credit"><strong>midnightsweat</strong><span>Main builder</span></div>
+                </div>
+                <div class="st-credits">
+                    <h4 class="st-credits-h">Features</h4>
+                    <div class="st-credit"><strong>luminsdk</strong><span>Game library</span></div>
+                    <div class="st-credit"><strong>gnmath</strong><span>Game library</span></div>
+                </div>
+            </div>
+
+            <div class="setting-card st-row" data-keys="security ddos protection verify">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">DDoS protection</h3>
+                    <p class="st-row-desc">Browser check status for this session.</p>
+                </div>
+                <div class="st-row-control">
+                    <span class="verify-badge" id="verifyBadge"><span class="verify-dot"></span><span id="verifyText">Checking</span></span>
+                </div>
+            </div>
+            <script>(function(){try{var ok=/(?:^|; *)nf_pass=/.test(document.cookie);var b=document.getElementById("verifyBadge"),t=document.getElementById("verifyText");if(b&&t){if(ok){b.classList.add("ok");t.textContent="Passed";}else{t.textContent="Not verified";}}}catch(e){}})();</script>
+
+            <div class="setting-card st-row" data-keys="links account legal terms privacy dmca discord">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Links</h3>
+                </div>
+                <div class="st-row-control st-links">
+                    <a class="st-btn" href="/account" data-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a>
+                    <a class="st-btn" href="/terms.html" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/></svg>Terms of Service</a>
+                    <a class="st-btn" href="/privacy.html" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Privacy Policy</a>
+                    <a class="st-btn" href="https://discord.gg/eep35ceZus" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 16.5c-1.2.5-2.4.8-3.5 1-1.5-2.4-2.3-5.3-2-8.5C4.3 7.6 5.8 6.7 7.5 6l.6 1.2a11 11 0 0 1 7.8 0L16.5 6c1.7.7 3.2 1.6 4.5 3 .3 3.2-.5 6.1-2 8.5-1.1-.2-2.3-.5-3.5-1"/><circle cx="9" cy="12.5" r="1.3"/><circle cx="15" cy="12.5" r="1.3"/></svg>Discord</a>
+                </div>
+            </div>
+
+            <div class="setting-card st-row st-col" data-keys="legal dmca copyright takedown">
+                <div class="st-row-text setting-info">
+                    <h3 class="st-row-name">Legal</h3>
+                    <p class="st-row-desc">Nocturne respects copyright and follows the DMCA. Games and media come from public third party sites. To ask for something to be taken down, read the <a class="ulink" href="/dmca.html" target="_blank" rel="noopener">DMCA page</a> or the <a class="ulink" href="/legal.html" target="_blank" rel="noopener">legal notice</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="st-empty" id="stEmpty" hidden>No settings match &ldquo;<span id="stEmptyQ"></span>&rdquo;.</div>
+    </main>
 </div>
+</div>
+<script>(function(){try{var cur=(function(v){return v==="std"||v==="alt"?v:"exp";})(localStorage.getItem("view-mode"));var names={std:"Standard",exp:"Experimental",alt:"Backup"};var root=function(m){return m==="std"?"std":"exp";};var pending=null;var bar=document.getElementById("engineConfirm");var txt=document.getElementById("engineConfirmText");function render(){["std","exp","alt"].forEach(function(eng){var opt=document.querySelector('.engine-opt[data-engine="'+eng+'"]');var foot=document.querySelector('.engine-foot[data-foot="'+eng+'"]');if(!opt||!foot)return;if(eng===cur){opt.classList.add("is-current");foot.innerHTML='<span class="engine-cur">● Currently active</span>';}else{opt.classList.remove("is-current");foot.innerHTML='<button type="button" class="btn engine-switch" data-switch="'+eng+'">Switch to '+names[eng]+'</button>';}});}var grid=document.querySelector(".engine-grid");if(grid){grid.addEventListener("click",function(e){var b=e.target.closest("[data-switch]");if(!b)return;pending=(function(v){return v==="std"||v==="alt"?v:"exp";})(b.getAttribute("data-switch"));txt.textContent=root(pending)===root(cur)?"Switch to "+names[pending]+"? New pages open in it after a reload. You can switch back anytime if a site doesn't work.":"Switch to "+names[pending]+"? This clears the current mode's caches and stored site cookies, then reloads - you'll be signed out of sites you opened here. You can switch back anytime if a site doesn't work.";bar.classList.add("show");});}document.getElementById("engineCancel").addEventListener("click",function(){pending=null;bar.classList.remove("show");});document.getElementById("engineGo").addEventListener("click",async function(){if(!pending)return;var go=this;try{go.disabled=true;go.textContent="Switching…";}catch(e){}if(root(pending)===root(cur)){try{localStorage.setItem("view-mode",pending);}catch(e){}var w0=window;try{if(window.top&&window.top!==window)w0=window.top;}catch(e){w0=window;}try{w0.location.replace("/?_="+Date.now());}catch(e){window.location.replace("/?_="+Date.now());}return;}try{localStorage.setItem("view-mode",pending);localStorage.setItem("nocturne-reset","true");localStorage.setItem("view-switch","true");}catch(e){}try{if(navigator.serviceWorker){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.unregister().catch(function(){});}));}}catch(e){}try{if(self.caches&&caches.keys){var cks=await caches.keys();await Promise.all(cks.map(function(k){return caches.delete(k).catch(function(){});}));}}catch(e){}var target="/?mode="+pending+"&_="+Date.now();var w=window;try{if(window.top&&window.top!==window)w=window.top;}catch(e){w=window;}try{w.location.replace(target);}catch(e){window.location.replace(target);}});render();}catch(e){}})();</script>
 
 
 <div class="sp-shell sp-vault" hidden aria-hidden="true">
@@ -439,57 +527,6 @@
             </div>
         </section>
 
-        <section class="sp-pane" data-pane="engine" aria-labelledby="paneEngineTitle">
-            <header class="sp-pane-head">
-                <h1 id="paneEngineTitle" class="sp-pane-title">Engine</h1>
-                <p class="sp-pane-sub">Choose the engine Nocturne uses to load sites — compare the trade-offs, then switch anytime.</p>
-            </header>
-
-            <div class="sp-card">
-                <div class="engine-grid">
-                    <div class="engine-opt" data-engine="exp">
-                        <div class="engine-top">
-                            <div class="engine-name">Experimental <span class="engine-tag">Default</span></div>
-                        </div>
-                        <div class="engine-meta">Modern rendering engine</div>
-                        <ul class="engine-list pros">
-                            <li>Loads complex modern sites (Spotify, web apps, more)</li>
-                            <li>Actively developed</li>
-                            <li>Best compatibility with modern web</li>
-                        </ul>
-                        <ul class="engine-list cons">
-                            <li>Some sites may load or behave unexpectedly</li>
-                        </ul>
-                        <div class="engine-foot" data-foot="exp"></div>
-                    </div>
-                    <div class="engine-opt" data-engine="std">
-                        <div class="engine-top">
-                            <div class="engine-name">Standard <span class="engine-tag beta">Legacy</span></div>
-                        </div>
-                        <div class="engine-meta">Classic rendering mode</div>
-                        <ul class="engine-list pros">
-                            <li>Fast and stable</li>
-                            <li>Works on the large majority of sites</li>
-                            <li>Reliable fallback</li>
-                        </ul>
-                        <ul class="engine-list cons">
-                            <li>A few modern apps (Spotify, some web apps) may not fully load</li>
-                            <li>If something breaks, try switching to Experimental</li>
-                        </ul>
-                        <div class="engine-foot" data-foot="std"></div>
-                    </div>
-                </div>
-                <div class="engine-confirm" id="engineConfirm">
-                    <div class="engine-confirm-text" id="engineConfirmText"></div>
-                    <div class="engine-confirm-row">
-                        <button type="button" class="btn ghost" id="engineCancel">Cancel</button>
-                        <button type="button" class="btn" id="engineGo">Switch &amp; reload</button>
-                    </div>
-                </div>
-            </div>
-            <script>(function(){try{var cur=localStorage.getItem("view-mode")==="std"?"std":"exp";var names={std:"Standard",exp:"Experimental"};var pending=null;var bar=document.getElementById("engineConfirm");var txt=document.getElementById("engineConfirmText");function render(){["std","exp"].forEach(function(eng){var opt=document.querySelector('.engine-opt[data-engine="'+eng+'"]');var foot=document.querySelector('.engine-foot[data-foot="'+eng+'"]');if(!opt||!foot)return;if(eng===cur){opt.classList.add("is-current");foot.innerHTML='<span class="engine-cur">● Currently active</span>';}else{opt.classList.remove("is-current");foot.innerHTML='<button type="button" class="btn engine-switch" data-switch="'+eng+'">Switch to '+names[eng]+'</button>';}});}var grid=document.querySelector(".engine-grid");if(grid){grid.addEventListener("click",function(e){var b=e.target.closest("[data-switch]");if(!b)return;pending=b.getAttribute("data-switch")==="exp"?"exp":"std";txt.textContent="Switch to "+names[pending]+"? This clears the current mode's caches and stored site cookies, then reloads - you'll be signed out of sites you opened here. You can switch back anytime if a site doesn't work.";bar.classList.add("show");});}document.getElementById("engineCancel").addEventListener("click",function(){pending=null;bar.classList.remove("show");});document.getElementById("engineGo").addEventListener("click",async function(){if(!pending)return;var go=this;try{go.disabled=true;go.textContent="Switching…";}catch(e){}try{localStorage.setItem("view-mode",pending);localStorage.setItem("nocturne-reset","true");localStorage.setItem("view-switch","true");}catch(e){}try{if(navigator.serviceWorker){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.unregister().catch(function(){});}));}}catch(e){}try{if(self.caches&&caches.keys){var cks=await caches.keys();await Promise.all(cks.map(function(k){return caches.delete(k).catch(function(){});}));}}catch(e){}var target="/?mode="+pending+"&_="+Date.now();var w=window;try{if(window.top&&window.top!==window)w=window.top;}catch(e){w=window;}try{w.location.replace(target);}catch(e){window.location.replace(target);}});render();}catch(e){}})();</script>
-        </section>
-
         <section class="sp-pane" data-pane="advanced" aria-labelledby="paneAdvancedTitle">
             <header class="sp-pane-head">
                 <h1 id="paneAdvancedTitle" class="sp-pane-title">Advanced</h1>
@@ -550,20 +587,6 @@
                 </div>
             </div>
 
-            <h2 class="sp-section-title">Security</h2>
-            <div class="sp-card">
-                <div class="row">
-                    <div class="row-label">
-                        <div class="row-name">DDoS protection</div>
-                        <div class="row-desc">Browser verification status for this session.</div>
-                    </div>
-                    <div class="row-control">
-                        <span class="verify-badge" id="verifyBadge"><span class="verify-dot"></span><span id="verifyText">Checking</span></span>
-                    </div>
-                </div>
-            </div>
-            <script>(function(){try{var ok=/(?:^|; *)nf_pass=/.test(document.cookie);var b=document.getElementById("verifyBadge"),t=document.getElementById("verifyText");if(b&&t){if(ok){b.classList.add("ok");t.textContent="Passed";}else{t.textContent="Not verified";}}}catch(e){}})();</script>
-
             <h2 class="sp-section-title">Credits</h2>
             <div class="sp-card">
                 <div class="row">
@@ -595,4 +618,4 @@
 
 </div>
 
-<nav id="dock"></nav><script src="/assets/index-15CCDHR5.js"></script></body></html>
+<nav id="dock"></nav><script src="/assets/index-L9lbVAIn.js"></script></body></html>

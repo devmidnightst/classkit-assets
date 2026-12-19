@@ -15,6 +15,7 @@
 (function (g) {
     var HIGH = { "": 1, document: 1, iframe: 1, frame: 1, style: 1, script: 1, worker: 1, sharedworker: 1, serviceworker: 1, manifest: 1, xslt: 1, json: 1 };
     var MID = { font: 1 };
+    var EARLY = { "": 1, document: 1, iframe: 1, frame: 1 };
     var HOLD_MS = 20000;       // a slot is never kept longer than this (long media streams)
     var GRACE_MS = 150;        // pages discover the next script right after one finishes
 
@@ -39,7 +40,7 @@
         if (!c) return false;
         if (c.saveData) return true;
         if (/2g|3g/.test(c.effectiveType || "")) return true;
-        return typeof c.downlink === "number" && c.downlink > 0 && c.downlink < 5;
+        return typeof c.downlink === "number" && c.downlink > 0 && c.downlink < 1.5;
     }
 
     // [unused, mid cap, low cap, max wait]
@@ -47,7 +48,9 @@
         var slow = isSlow();
         stats.slow = slow;
         var busy = active[0] > 0 || now - lastHigh < GRACE_MS;
-        if (busy) return slow ? [0, 2, 1, 8000] : [0, 4, 4, 3000];
+        // On a fast link the bottleneck is the page main thread (rewrite), not
+        // bandwidth: holding images there only delayed them ~3s (measured 2026-12-17).
+        if (busy) return slow ? [0, 2, 1, 8000] : [0, Infinity, Infinity, 3000];
         return slow ? [0, 6, 4, 8000] : [0, Infinity, Infinity, 3000];
     }
 
@@ -112,7 +115,10 @@
         };
         var p;
         try { p = Promise.resolve(it.run()); } catch (e) { p = Promise.reject(e); }
-        p.then(function (res) { it.resolve(hold(res, done)); }, function (e) { done(); it.reject(e); });
+        // Pages, frames and fetch/xhr free their slot at the headers: their bodies
+        // can stream for a long time (html, video, long polls) and kept the queue
+        // "busy" for up to 20s. Scripts/styles/fonts keep it until the body is read.
+        p.then(function (res) { if (it.early) { done(); it.resolve(res); } else it.resolve(hold(res, done)); }, function (e) { done(); it.reject(e); });
     }
 
     // Drop-in around $_rc.route(event): __nocPrioritize(event, () => $_rc.route(event)).
@@ -122,7 +128,7 @@
         stats[cls === 0 ? "high" : cls === 1 ? "mid" : "low"]++;
         if (!g.__nocPriority) return run();
         return new Promise(function (resolve, reject) {
-            var it = { cls: cls, at: Date.now(), run: run, resolve: resolve, reject: reject, signal: req.signal };
+            var it = { cls: cls, at: Date.now(), run: run, resolve: resolve, reject: reject, signal: req.signal, early: cls === 0 && (req.mode === "navigate" || EARLY[req.destination || ""] === 1) };
             if (cls === 0) { start(it); return; }
             var lim = limits(it.at);
             if (!queue.length && active[cls] < lim[cls]) { start(it); return; }

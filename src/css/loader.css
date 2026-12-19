@@ -35,7 +35,7 @@
 
 /* the same idea for full-page waits: an indeterminate line above a short label */
 .pegtop-stack { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.ll-indet { position: relative; width: 160px; height: 2px; overflow: hidden; background: rgba(255, 255, 255, 0.08); }
+.ll-indet { position: relative; width: 160px; height: 2px; overflow: hidden; background: var(--border-3); border-radius: 2px; }
 .ll-indet::after {
     content: "";
     position: absolute;
@@ -62,10 +62,10 @@
     align-items: center;
     gap: 14px;
     padding: 10px 12px 10px 16px;
-    background: #121117;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: var(--r-md, 10px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    background: var(--bg-2);
+    border: 1px solid var(--border-4);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.665);
     font-size: 12px;
     color: var(--fg-2);
     opacity: 0;
@@ -77,35 +77,88 @@
     transform: translateX(-50%) translateY(0);
 }
 .slow-toast .st-title {
-    color: var(--fg);
+    color: var(--bright-text);
     font-weight: 500;
     font-size: 12px;
     letter-spacing: -0.005em;
 }
 .slow-toast .st-desc {
-    color: var(--fg-3);
+    color: var(--text-2);
     font-size: 11px;
     margin-top: 2px;
 }
 .slow-toast #stCountdown {
-    color: #ededf0;
+    color: var(--bright-text);
     font-variant-numeric: tabular-nums;
     font-weight: 500;
 }
 .slow-toast .st-btn {
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: var(--fg);
-    padding: 6px 12px;
-    border-radius: var(--r-sm, 6px);
+    background: none;
+    border: 1px solid var(--border-3);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 15px;
     font-size: 11px;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease;
 }
 .slow-toast .st-btn:hover {
-    background: rgba(255, 255, 255, 0.22);
-    border-color: rgba(255, 255, 255, 0.28);
+    background: var(--bg-3);
+    border-color: var(--border-2);
 }
 
 @keyframes _s { to { transform: rotate(360deg) } }
+
+/* content tab loader (#ctLoader, nv5830.js): covers a content tab's frame until it has
+   loaded. Fades in after a short delay so quick loads never flash; one rotating ring
+   (transform only) and nothing moving at all under reduce-motion / perf-lite. */
+#ctLoader {
+    position: fixed;
+    top: var(--v4-top, 0px);
+    left: var(--sb-w, 0px);
+    right: 0;
+    bottom: var(--v4-bottom, 0px);
+    z-index: 42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 46%, rgba(var(--glow, 168, 85, 247), .10), transparent 42%), var(--bg, #000);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility 0s linear .22s;
+}
+#ctLoader.on {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .18s ease .12s, visibility 0s linear 0s;
+}
+#ctLoader .ctl-box { display: flex; flex-direction: column; align-items: center; gap: 16px; transform: translateY(-4%); }
+#ctLoader .ctl-mark { position: relative; width: 104px; height: 104px; display: grid; place-items: center; }
+#ctLoader .ctl-anim { position: absolute; inset: 0; }
+#ctLoader .ctl-anim svg { width: 100% !important; height: 100% !important; display: block; }
+#ctLoader .ctl-mark.lt .ctl-ring { display: none; }
+/* the animation's own colors are replaced with the theme's */
+#ctLoader .nl-dot path { fill: color-mix(in srgb, var(--accent, #a855f7) 18%, var(--bg, #000)); }
+#ctLoader .nl-ring path { stroke: var(--accent, #a855f7); }
+#ctLoader .nl-track path { stroke: rgba(var(--glow, 168, 85, 247), .14); }
+#ctLoader .ctl-logo { position: relative; width: 34px; height: 34px; image-rendering: pixelated; }
+#ctLoader .lg-body  { fill: var(--accent, #a855f7); }
+#ctLoader .lg-shade { fill: var(--accent-2, #7c3aed); }
+#ctLoader .lg-light { fill: var(--bright-text, #fff); opacity: .55; }
+#ctLoader .lg-star  { fill: var(--text, #e4e4e7); opacity: .6; }
+#ctLoader .ctl-ring {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(var(--glow, 168, 85, 247), .16);
+    border-top-color: var(--accent, #a855f7);
+    animation: ctlSpin .9s linear infinite;
+}
+#ctLoader .ctl-text { font-size: 13px; letter-spacing: .02em; color: var(--text-2, #a1a1aa); text-transform: lowercase; }
+#ctLoader:not(.on) .ctl-ring { animation: none; }
+@keyframes ctlSpin { to { transform: rotate(360deg); } }
+html.perf-lite #ctLoader { background: var(--bg, #000); }
+@media (prefers-reduced-motion: reduce) { #ctLoader, #ctLoader.on { transition: none; } }

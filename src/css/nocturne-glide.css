@@ -1,5 +1,5 @@
 :root {
-    --glide-color: rgba(255, 255, 255, 0.06);
+    --glide-color: color-mix(in srgb, var(--bright-text) 7%, transparent);
     --glide-duration: 220ms;
     --glide-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -25,8 +25,8 @@
 @media (hover: hover) and (pointer: fine) {
     .noc-glide-on .think-level .tl-seg:not(.active):hover { background: none; }
     .noc-glide-on .gif-tabs .gif-tab:not(.active):hover { background: transparent; }
-    .noc-glide-on .yt-chips .yt-chip:not(.active):hover { background: rgba(255, 255, 255, 0.06); }
-    .noc-glide-on .yt-library-tabs .yt-library-tab:not(.active):hover { background: rgba(255, 255, 255, 0.06); }
+    .noc-glide-on .yt-chips .yt-chip:not(.active):hover { background: var(--glide-color); }
+    .noc-glide-on .yt-library-tabs .yt-library-tab:not(.active):hover { background: var(--glide-color); }
     .noc-glide-on .yt-filter-dropdown .yt-filter-option:hover { background: none; }
 }
 

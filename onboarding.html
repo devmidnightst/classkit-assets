@@ -1,1 +1,60 @@
-<!doctype html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><title>Nocturne</title><link rel="preload" href="/src/css/island.css?v=mxnb5eg4" as="style"><link rel="preload" href="/src/js/ph4529.js?v=17ee1fbb91f4" as="script"><link rel="preload" href="/src/js/pq6152.js?v=f91f710bd50d" as="script"><link rel="modulepreload" href="/src/js/mp4275.js"><link rel="preload" href="/src/js/wz6714.js?v=48dd25062040" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-4Hjdj5r0.js"></script></head><body><canvas id="bgCanvas" class="visible"></canvas><script src="/assets/index-h2z81ljY.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><script>(function(){function p(){try{var t=localStorage.getItem("noc-session");if(t&&/^[a-f0-9]{64}$/i.test(t)&&navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"vo-token",token:t})}catch(e){}}p();try{addEventListener("storage",p)}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",p)}catch(e){}setInterval(p,3000)})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><title>Nocturne | Welcome</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23000000'/><circle cx='16' cy='16' r='9' fill='%23a855f7'/><circle cx='21' cy='14' r='8' fill='%23000000'/></svg>"><link rel="preload" href="/src/css/global.css?v=mxseb8tf" as="style"><link rel="preload" href="/src/css/onboarding.css?v=mxs9ngdn" as="style"><link rel="preload" href="/src/css/island.css?v=mxsdref7" as="style"><link rel="preload" href="/src/js/ph4529.js?v=fec9595955c2" as="script"><link rel="preload" href="/src/js/pq6152.js?v=7ef1e30cadc6" as="script"><link rel="modulepreload" href="/src/js/mp4275.js"><link rel="preload" href="/src/js/wz6714.js?v=0c8baa2fafaa" as="script"><script async src="https://www.googletagmanager.com/gtag/js?id=G-69T9E59SM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69T9E59SM7",{cookie_flags:"SameSite=None;Secure"});</script><script src="/assets/index-pVnmknmq.js"></script></head><body class="ob-page"><canvas id="bgCanvas" class="visible"></canvas>
+    <canvas id="obStars" aria-hidden="true"></canvas>
+
+    <main id="onboarding" class="ob-stage">
+
+        <section class="ob-card ob-welcome active" data-index="0" aria-labelledby="obT0">
+            <svg class="ob-logo" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="ob-logo-body"><rect x="5" y="1" width="1" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="1" y="5" width="4" height="1"/><rect x="1" y="6" width="4" height="1"/><rect x="1" y="7" width="5" height="1"/><rect x="1" y="8" width="5" height="1"/><rect x="1" y="9" width="6" height="1"/><rect x="1" y="10" width="8" height="1"/><rect x="13" y="10" width="2" height="1"/><rect x="2" y="11" width="12" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="3" y="13" width="10" height="1"/><rect x="5" y="14" width="6" height="1"/></g>
+                <g class="ob-logo-light"><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="1" height="2"/><rect x="1" y="5" width="1" height="5"/></g>
+                <g class="ob-logo-shade"><rect x="9" y="12" width="5" height="1"/><rect x="8" y="13" width="5" height="1"/><rect x="7" y="14" width="4" height="1"/></g>
+                <g class="ob-logo-star"><rect x="12" y="3" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/></g>
+            </svg>
+            <h1 id="obT0">Welcome to Nocturne</h1>
+            <p class="ob-sub">The settings you choose can always be changed later.</p>
+            <button type="button" class="ob-btn" data-go="1">Get Started</button>
+        </section>
+
+        <section class="ob-card" data-index="1" aria-labelledby="obT1">
+            <h1 id="obT1">Choose a Theme</h1>
+            <div class="ob-grid" id="obThemes" role="radiogroup" aria-label="Theme">
+                <button type="button" class="ob-btn" data-theme-key="default" style="--sw:#a855f7">Default</button>
+                <button type="button" class="ob-btn" data-theme-key="light" style="--sw:#f0f0f0">Light</button>
+                <button type="button" class="ob-btn" data-theme-key="forest" style="--sw:#4eff7a">Forest</button>
+                <button type="button" class="ob-btn" data-theme-key="crimson" style="--sw:#ef4444">Crimson</button>
+                <button type="button" class="ob-btn" data-theme-key="lavendar" style="--sw:#a855f7">Lavender</button>
+                <button type="button" class="ob-btn" data-theme-key="monochrome" style="--sw:#afafaf">Monochrome</button>
+                <button type="button" class="ob-btn" data-theme-key="midnight" style="--sw:#6b7eff">Midnight</button>
+                <button type="button" class="ob-btn" data-theme-key="sunset" style="--sw:#ff7b3d">Sunset</button>
+                <button type="button" class="ob-btn" data-theme-key="ocean" style="--sw:#00d4ff">Ocean</button>
+                <button type="button" class="ob-btn" data-theme-key="blood" style="--sw:#ff0000">Blood</button>
+                <button type="button" class="ob-btn" data-theme-key="blossom" style="--sw:#e87fa8">Blossom</button>
+                <button type="button" class="ob-btn" data-theme-key="catppuccinmocha" style="--sw:#f5c2e7">Mocha</button>
+                <button type="button" class="ob-btn" data-theme-key="catppuccinmacchiato" style="--sw:#f5bde6">Macchiato</button>
+                <button type="button" class="ob-btn" data-theme-key="catppuccinlatte" style="--sw:#ea76cb">Latte</button>
+            </div>
+            <button type="button" class="ob-btn ob-wide" data-go="2">Continue</button>
+        </section>
+
+        <section class="ob-card" data-index="2" aria-labelledby="obT2">
+            <h1 id="obT2">Create Your Account</h1>
+            <p class="ob-sub">An account unlocks chat and AI, and keeps your username across devices.</p>
+            <a class="ob-btn ob-wide ob-primary" id="obSignup" href="/account.html#signup">Create Account</a>
+            <a class="ob-btn ob-wide" id="obSignin" href="/account.html">I already have one</a>
+            <button type="button" class="ob-btn ob-wide" data-go="3">Skip</button>
+        </section>
+
+        <section class="ob-card" data-index="3" aria-labelledby="obT3">
+            <h1 id="obT3">Are you sure?</h1>
+            <p class="ob-text">If you create an account now, you can join the chat rooms and use the AI. You can always make one later from the Account page.</p>
+            <button type="button" class="ob-btn ob-wide" data-go="4">Yes, I'm sure</button>
+            <button type="button" class="ob-btn ob-wide ob-primary" data-go="2">Go back</button>
+        </section>
+
+        <section class="ob-card" data-index="4" aria-labelledby="obT4">
+            <svg class="ob-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
+            <h1 id="obT6">You're All Set!</h1>
+            <button type="button" class="ob-btn ob-wide" id="obDone">Continue</button>
+        </section>
+
+    </main><script src="/assets/index-3GVFWG92.js"></script></body></html>
